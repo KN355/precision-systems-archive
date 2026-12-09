@@ -126,45 +126,45 @@ export default function QuoteEngine() {
           <Stat label="Birim fiyat" value={tl(q.unit)} tone="accent" sub="KDV hariç" />
         </div>
 
-        <div className="print-area overflow-hidden rounded-lg border border-line bg-[#F8FAFC] text-[#0B0F17]">
-          <div className="flex items-start justify-between border-b border-[#CBD5E1] px-6 py-5">
+        <div className="print-area overflow-hidden rounded-lg border border-line bg-[#F5F5F5] text-[#0A0A0A]">
+          <div className="flex items-start justify-between border-b border-[#C9C9C9] px-6 py-5">
             <div>
               <div className="font-display text-xl font-semibold tracking-tight">Fiyat Teklifi</div>
-              <div className="mono mt-1 text-[11px] text-[#475569]">Lazer kesim · Sac büküm</div>
+              <div className="mono mt-1 text-[11px] text-[#6B6B6B]">Lazer kesim · Sac büküm</div>
             </div>
-            <div className="mono text-right text-[11px] leading-5 text-[#475569]">
-              <div>No <span className="text-[#0B0F17]">{no}</span></div>
-              <div>Tarih <span className="text-[#0B0F17]">{today}</span></div>
-              <div>Geçerlilik <span className="text-[#0B0F17]">7 gün</span></div>
+            <div className="mono text-right text-[11px] leading-5 text-[#6B6B6B]">
+              <div>No <span className="text-[#0A0A0A]">{no}</span></div>
+              <div>Tarih <span className="text-[#0A0A0A]">{today}</span></div>
+              <div>Geçerlilik <span className="text-[#0A0A0A]">7 gün</span></div>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-1 border-b border-[#CBD5E1] px-6 py-4 text-[13px] md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-1 border-b border-[#C9C9C9] px-6 py-4 text-[13px] md:grid-cols-4">
             {[['Malzeme', MATS[mat].name], ['Kalınlık', `${nf(t, 1)} mm`], ['Ölçü', `${nf(w)} × ${nf(h)} mm`], ['Adet', nf(qty)],
               ['Delik', `${holes} × Ø${HOLE_D}`], ['Büküm', `${bends} / parça`], ['Levha', `${q.sheetsWhole === Infinity ? '—' : q.sheetsWhole} ad 1500×3000`], ['Kesim yolu', `${nf(q.perim / 1000, 2)} m / parça`]].map(([k, v]) => (
-              <div key={k}><div className="mono text-[10px] uppercase tracking-wider text-[#64748B]">{k}</div><div className="mono tabular">{v}</div></div>
+              <div key={k}><div className="mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">{k}</div><div className="mono tabular">{v}</div></div>
             ))}
           </div>
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="mono text-[10px] uppercase tracking-wider text-[#64748B]">
+              <tr className="mono text-[10px] uppercase tracking-wider text-[#6B6B6B]">
                 <th className="px-6 py-2 text-left font-medium">Kalem</th>
                 <th className="px-3 py-2 text-right font-medium">Miktar</th>
                 <th className="px-6 py-2 text-right font-medium">Tutar</th>
               </tr>
             </thead>
             <tbody className="mono tabular">
-              <tr className="border-t border-[#E2E8F0]"><td className="px-6 py-2 font-sans">Malzeme (fire payı dahil)</td><td className="px-3 py-2 text-right">{nf(q.grossKg, 1)} kg</td><td className="px-6 py-2 text-right">{tl(q.material)}</td></tr>
-              <tr className="border-t border-[#E2E8F0]"><td className="px-6 py-2 font-sans">Lazer kesim + delme</td><td className="px-3 py-2 text-right">{nf(q.cutH, 2)} sa</td><td className="px-6 py-2 text-right">{tl(q.cut)}</td></tr>
-              <tr className="border-t border-[#E2E8F0]"><td className="px-6 py-2 font-sans">Abkant büküm (kurulum dahil)</td><td className="px-3 py-2 text-right">{nf(q.bendH, 2)} sa</td><td className="px-6 py-2 text-right">{tl(q.bend)}</td></tr>
-              <tr className="border-t border-[#E2E8F0] text-[#475569]"><td className="px-6 py-2 font-sans">Kâr payı</td><td className="px-3 py-2 text-right">%{nf(margin)}</td><td className="px-6 py-2 text-right">{tl(q.net - q.cost)}</td></tr>
-              <tr className="border-t border-[#CBD5E1]"><td className="px-6 py-2 font-sans font-medium">Ara toplam</td><td /><td className="px-6 py-2 text-right font-medium">{tl(q.net)}</td></tr>
-              <tr className="text-[#475569]"><td className="px-6 py-1.5 font-sans">KDV %20</td><td /><td className="px-6 py-1.5 text-right">{tl(q.vat)}</td></tr>
-              <tr className="bg-[#0B0F17] text-[#F8FAFC]"><td className="px-6 py-3 font-sans font-semibold">Genel toplam</td><td className="px-3 py-3 text-right text-[11px] text-[#94A3B8]">birim {tl(q.unit)}</td><td className="px-6 py-3 text-right text-base font-semibold">{tl(q.total)}</td></tr>
+              <tr className="border-t border-[#E5E5E5]"><td className="px-6 py-2 font-sans">Malzeme (fire payı dahil)</td><td className="px-3 py-2 text-right">{nf(q.grossKg, 1)} kg</td><td className="px-6 py-2 text-right">{tl(q.material)}</td></tr>
+              <tr className="border-t border-[#E5E5E5]"><td className="px-6 py-2 font-sans">Lazer kesim + delme</td><td className="px-3 py-2 text-right">{nf(q.cutH, 2)} sa</td><td className="px-6 py-2 text-right">{tl(q.cut)}</td></tr>
+              <tr className="border-t border-[#E5E5E5]"><td className="px-6 py-2 font-sans">Abkant büküm (kurulum dahil)</td><td className="px-3 py-2 text-right">{nf(q.bendH, 2)} sa</td><td className="px-6 py-2 text-right">{tl(q.bend)}</td></tr>
+              <tr className="border-t border-[#E5E5E5] text-[#6B6B6B]"><td className="px-6 py-2 font-sans">Kâr payı</td><td className="px-3 py-2 text-right">%{nf(margin)}</td><td className="px-6 py-2 text-right">{tl(q.net - q.cost)}</td></tr>
+              <tr className="border-t border-[#C9C9C9]"><td className="px-6 py-2 font-sans font-medium">Ara toplam</td><td /><td className="px-6 py-2 text-right font-medium">{tl(q.net)}</td></tr>
+              <tr className="text-[#6B6B6B]"><td className="px-6 py-1.5 font-sans">KDV %20</td><td /><td className="px-6 py-1.5 text-right">{tl(q.vat)}</td></tr>
+              <tr className="bg-[#0A0A0A] text-[#F5F5F5]"><td className="px-6 py-3 font-sans font-semibold">Genel toplam</td><td className="px-3 py-3 text-right text-[11px] text-[#9A9A9A]">birim {tl(q.unit)}</td><td className="px-6 py-3 text-right text-base font-semibold">{tl(q.total)}</td></tr>
             </tbody>
           </table>
-          <div className="flex items-center justify-between gap-4 px-6 py-3 text-[11px] text-[#64748B]">
+          <div className="flex items-center justify-between gap-4 px-6 py-3 text-[11px] text-[#6B6B6B]">
             <span>Kur 1 € = {nf(rate, 2)} ₺ · Fiyatlar teklif tarihindeki kura göre hesaplanmıştır.</span>
-            <button type="button" onClick={(e) => yazdir(e.currentTarget.closest('.print-area'))} className="flex shrink-0 items-center gap-1.5 rounded-md bg-[#007CF0] px-3 py-1.5 text-xs font-medium text-white print:hidden"><Printer size={14} />Yazdır / PDF</button>
+            <button type="button" onClick={(e) => yazdir(e.currentTarget.closest('.print-area'))} className="flex shrink-0 items-center gap-1.5 rounded-md bg-[#C6F135] px-3 py-1.5 text-xs font-medium text-[#0A0A0A] print:hidden"><Printer size={14} />Yazdır / PDF</button>
           </div>
         </div>
       </div>

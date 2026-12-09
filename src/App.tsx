@@ -1,10 +1,11 @@
-import { Suspense, lazy, useMemo, useSyncExternalStore } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useSyncExternalStore } from 'react'
 import type { ComponentType, LazyExoticComponent } from 'react'
 import { ArrowLeft, ArrowRight, ChevronRight, Cpu, Box, Layers, Code2, Maximize2 } from 'lucide-react'
 import { CASES, CATEGORIES } from './data/cases'
 import type { CaseStudy, Category, DemoKey } from './data/cases'
 import { LightboxProvider, useLightbox } from './components/Lightbox'
 import { Panel } from './lib/ui'
+import Anasayfa from './sections/Anasayfa'
 
 // Demolar ayrı paketlere bölünür; yalnız açılan vakanın demosu indirilir.
 const DEMOS: Record<DemoKey, LazyExoticComponent<ComponentType>> = {
@@ -29,13 +30,12 @@ const DEMOS: Record<DemoKey, LazyExoticComponent<ComponentType>> = {
 
 const CAT_ICON: Record<Category, ComponentType<{ size?: number; className?: string }>> = { sw: Code2, cad: Box, vis: Layers, pcb: Cpu }
 const CAT_LABEL = Object.fromEntries(CATEGORIES.map((c) => [c.key, c.label])) as Record<Category | 'all', string>
-const AI_NOTE = 'Görsel yapay zekâ ile üretilmiş kavram görselidir'
 
 // Adres çubuğundaki #VAKA-NO ile vaka açılır; geri tuşu çalışır, bağlantı paylaşılabilir.
 const subscribe = (cb: () => void) => { window.addEventListener('hashchange', cb); return () => window.removeEventListener('hashchange', cb) }
-const readHash = () => decodeURIComponent(window.location.hash.slice(1))
+const readHash = () => { const h = window.location.hash.slice(1); try { return decodeURIComponent(h) } catch { return h } }
 const go = (id: string) => { window.location.hash = id; window.scrollTo({ top: 0 }) }
-const pick = (k: Category | 'all') => { window.location.hash = k === 'all' ? '' : `kategori-${k}` }
+const pick = (k: Category | 'all') => { window.location.hash = k === 'all' ? 'arsiv' : `kategori-${k}` }
 
 const sm = (src: string) => src.replace(/\.webp$/, '-sm.webp')
 
@@ -50,26 +50,37 @@ export default function App() {
 function Shell() {
   const hash = useSyncExternalStore(subscribe, readHash, () => '')
   const current = CASES.find((c) => c.id === hash)
+  const arsiv = hash === 'arsiv' || hash.startsWith('kategori-')
+  // Ana sayfa bölüm bağlantıları (#projeler, #uygulamalar, #proje-...) karşılık gelen bölüme kaydırır.
+  useEffect(() => {
+    if (!hash || current || arsiv) return
+    // tembel yüklenen 3B bölümler yüksekliği sonradan değiştirir: kısa aralıklarla yeniden hizalanır
+    const git = (davranis: ScrollBehavior) => document.getElementById(hash)?.scrollIntoView({ behavior: davranis, block: 'start' })
+    requestAnimationFrame(() => git('smooth'))
+    const z = [700, 1600].map((ms) => window.setTimeout(() => git('auto'), ms))
+    return () => z.forEach(clearTimeout)
+  }, [hash, current, arsiv])
+  const nav: [string, string][] = [['projeler', 'Projeler'], ['uygulamalar', 'Uygulamalar'], ['arsiv', 'Arşiv']]
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-line bg-base/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 md:px-6">
+      <header className="sticky top-0 z-40 border-b border-line/70 bg-base/80 backdrop-blur-xl">
+        <div className="container-wide flex h-14 items-center justify-between gap-4">
           <a href="#" onClick={(e) => { e.preventDefault(); go('') }} className="flex items-center gap-2.5">
-            <span className="grid h-7 w-7 place-items-center rounded border border-accent/60 bg-accent/10"><span className="h-2.5 w-2.5 rounded-sm bg-accent" /></span>
-            <span className="font-display text-[15px] font-semibold tracking-tight">Mühendislik Vaka Arşivi</span>
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-accent"><span className="h-2 w-2 rounded-[2px] bg-on-accent" /></span>
+            <span className="text-[15px] font-semibold tracking-tight"><span className="hidden sm:inline">Mühendislik </span>Portfolyo<span className="hidden sm:inline">su</span></span>
           </a>
-          <nav className="mono hidden items-center gap-5 text-[11px] uppercase tracking-[0.12em] text-mute md:flex">
-            {CATEGORIES.filter((c) => c.key !== 'all').map((c) => (
-              <a key={c.key} href={`#kategori-${c.key}`} onClick={(e) => { e.preventDefault(); go(`kategori-${c.key}`) }} className="hover:text-ink">{c.label}</a>
+          <nav className="flex items-center gap-1 text-[13px] text-mute sm:gap-4">
+            {nav.map(([h, l]) => (
+              <a key={h} href={`#${h}`} className={`rounded-full px-2.5 py-1 transition-colors hover:text-ink ${hash === h || (h === 'arsiv' && (arsiv || current)) ? 'text-ink' : ''}`}>{l}</a>
             ))}
           </nav>
         </div>
       </header>
-      {current ? <Detail c={current} key={current.id} /> : <Home hash={hash} />}
+      {current ? <Detail c={current} key={current.id} /> : arsiv ? <Home hash={hash} /> : <Anasayfa />}
       <footer className="border-t border-line">
-        <div className="mono mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-4 py-6 text-[11px] text-dim md:px-6">
-          <span>{CASES.length} referans vaka · tüm demolar tarayıcıda çalışır, veri dışarı gönderilmez</span>
-          <span>{AI_NOTE.replace('Görsel', 'Görseller')}.</span>
+        <div className="container-wide mono flex flex-wrap justify-between gap-3 py-8 text-[11px] text-dim">
+          <span>Modeller FreeCAD ve KiCad ile betikle üretildi · görseller bu modellerden Blender Cycles ile render edildi</span>
+          <span>{CASES.length} referans vaka · demolar tarayıcıda çalışır, veri dışarı gönderilmez</span>
         </div>
       </footer>
     </div>
@@ -85,13 +96,12 @@ function Home({ hash }: { hash: string }) {
   return (
     <main className="fade-in">
       <section className="grid-paper border-b border-line">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-[1.15fr_1fr]">
+        <div className="container-wide py-14 md:py-20">
           <div>
-          <div className="mono text-[11px] uppercase tracking-[0.16em] text-accent">Yazılım · Mekanik · Görselleştirme · Elektronik</div>
-          <h1 className="font-display mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl">Sahada çalışan mühendislik: hesabı açık, demosu canlı.</h1>
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-mute">
-            Endüstriyel yazılım, FreeCAD ile mekanik tasarım, Blender ile teknik görselleştirme ve KiCad ile çok katmanlı kart tasarımında {CASES.length} referans vaka.
-            Her vakada sorun, mimari, araçlar, teslim edilenler ve tarayıcıda çalışan bir demo var; her rakamın kaynağı yanında yazar.
+          <div className="t-label text-accent">Vaka arşivi · Yazılım · Mekanik · Görselleştirme · Elektronik</div>
+          <h1 className="t-display mt-4 max-w-4xl">Hesabı açık, demosu canlı.</h1>
+          <p className="t-lead mt-5 max-w-2xl text-mute">
+            {CASES.length} referans vaka. Her vakada sorun, mimari, araçlar, teslim edilenler ve tarayıcıda çalışan bir demo var; her rakamın kaynağı yanında yazar.
           </p>
           <div className="mt-8 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
             {CATEGORIES.filter((c) => c.key !== 'all').map((c) => {
@@ -106,14 +116,10 @@ function Home({ hash }: { hash: string }) {
             })}
           </div>
           </div>
-          <figure className="m-0 hidden lg:block">
-            <img src="media/vis-04-plc.webp" alt="Röle ve klemens dizili endüstriyel kontrol kartı" className="aspect-[4/3] w-full rounded-lg border border-line object-cover" fetchPriority="high" />
-            <figcaption className="mt-1.5 text-[11px] text-dim">{AI_NOTE}.</figcaption>
-          </figure>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 md:px-6">
+      <section className="container-wide py-10">
         <div className="mb-6 flex flex-wrap items-center gap-2" role="tablist" aria-label="Kategori">
           {CATEGORIES.map((c) => (
             <button
@@ -122,10 +128,10 @@ function Home({ hash }: { hash: string }) {
               role="tab"
               aria-selected={cat === c.key}
               onClick={() => pick(c.key)}
-              className={`flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm transition-colors ${cat === c.key ? 'border-accent bg-accent text-white' : 'border-line bg-card text-mute hover:text-ink'}`}
+              className={`flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm transition-colors ${cat === c.key ? 'border-accent bg-accent text-on-accent' : 'border-line bg-card text-mute hover:text-ink'}`}
             >
               {c.label}
-              <span className={`mono tabular text-[11px] ${cat === c.key ? 'text-white/80' : 'text-dim'}`}>{count(c.key)}</span>
+              <span className={`mono tabular text-[11px] ${cat === c.key ? 'text-on-accent/70' : 'text-dim'}`}>{count(c.key)}</span>
             </button>
           ))}
         </div>
@@ -176,14 +182,14 @@ function Detail({ c }: { c: CaseStudy }) {
   const prev = CASES[(idx - 1 + CASES.length) % CASES.length]
   const next = CASES[(idx + 1) % CASES.length]
   const Icon = CAT_ICON[c.cat]
-  const items = c.images.map((i) => ({ kind: 'img' as const, src: i.src, alt: i.alt, caption: i.ai ? `${i.alt} · ${AI_NOTE}` : i.alt }))
+  const items = c.images.map((i) => ({ kind: 'img' as const, src: i.src, alt: i.alt, caption: i.alt }))
 
   return (
     <main className="fade-in">
       <section className="border-b border-line">
         <div className="mx-auto max-w-7xl px-4 pt-6 pb-8 md:px-6">
           <nav className="mono flex items-center gap-1.5 text-[11px] text-dim" aria-label="Konum">
-            <a href="#" onClick={(e) => { e.preventDefault(); go('') }} className="hover:text-ink">Arşiv</a>
+            <a href="#arsiv" onClick={(e) => { e.preventDefault(); go('arsiv') }} className="hover:text-ink">Arşiv</a>
             <ChevronRight size={12} />
             <a href={`#kategori-${c.cat}`} onClick={(e) => { e.preventDefault(); go(`kategori-${c.cat}`) }} className="hover:text-ink">{CAT_LABEL[c.cat]}</a>
             <ChevronRight size={12} />
@@ -207,7 +213,7 @@ function Detail({ c }: { c: CaseStudy }) {
                     <img src={im.src} alt={im.alt} className="aspect-[16/9] w-full object-cover" />
                     <span className="absolute right-2 bottom-2 grid h-7 w-7 place-items-center rounded bg-base/80 text-ink opacity-0 transition-opacity group-hover:opacity-100"><Maximize2 size={14} /></span>
                   </button>
-                  <figcaption className="mt-1.5 text-[11px] text-dim">{im.alt}{im.ai && ` · ${AI_NOTE}.`}</figcaption>
+                  <figcaption className="mt-1.5 text-[11px] text-dim">{im.alt}</figcaption>
                 </figure>
               ))}
             </div>
@@ -264,13 +270,13 @@ function Detail({ c }: { c: CaseStudy }) {
                   <div className="text-[12px] text-mute">{m.label}</div>
                   <div className="mt-0.5 flex items-baseline justify-between gap-3">
                     <span className="mono tabular text-[16px] text-ink">{m.value}</span>
-                    <span className={`mono shrink-0 rounded border px-1.5 py-px text-[10px] ${m.basis === 'Tasarım hedefi' ? 'border-[#F59E0B]/50 text-[#F59E0B]' : 'border-ok/40 text-ok'}`}>{m.basis}</span>
+                    <span className={`mono shrink-0 rounded border px-1.5 py-px text-[10px] ${m.basis === 'Tasarım hedefi' ? 'border-[#D29922]/50 text-[#D29922]' : 'border-ok/40 text-ok'}`}>{m.basis}</span>
                   </div>
                 </div>
               ))}
             </div>
             <p className="border-t border-line px-4 py-2.5 text-[11px] leading-relaxed text-dim">
-              <span className="text-ok">Demo hesabı</span> ve <span className="text-ok">model ölçüsü</span> yukarıdaki demonun kodundan gelir; <span className="text-[#F59E0B]">tasarım hedefi</span> sahada ölçülecek hedef değerdir.
+              <span className="text-ok">Demo hesabı</span> ve <span className="text-ok">model ölçüsü</span> yukarıdaki demonun kodundan gelir; <span className="text-[#D29922]">tasarım hedefi</span> sahada ölçülecek hedef değerdir.
             </p>
           </Panel>
           <Panel title="Teknik özellikler">

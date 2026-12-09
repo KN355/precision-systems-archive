@@ -1,0 +1,551 @@
+{
+ "reduktorTek": {
+  "baslik": "Tek kademe planet redüktör · i = 5",
+  "bom": [
+   {
+    "no": 1,
+    "ad": "Çıkış gövdesi, □90 flanş, Ø70 h7 pilot",
+    "malzeme": "EN AW-6082 T6",
+    "adet": 1
+   },
+   {
+    "no": 2,
+    "ad": "Halka dişli gövdesi z72",
+    "malzeme": "42CrMo4 V",
+    "adet": 1
+   },
+   {
+    "no": 3,
+    "ad": "Arka kapak",
+    "malzeme": "EN AW-6082 T6",
+    "adet": 1
+   },
+   {
+    "no": 4,
+    "ad": "Giriş mili Ø14, güneş dişli z18",
+    "malzeme": "18CrNiMo7-6",
+    "adet": 1
+   },
+   {
+    "no": 5,
+    "ad": "Gezegen dişli z27",
+    "malzeme": "18CrNiMo7-6",
+    "adet": 3
+   },
+   {
+    "no": 6,
+    "ad": "Gezegen pimi Ø8 m6",
+    "malzeme": "100Cr6",
+    "adet": 3
+   },
+   {
+    "no": 7,
+    "ad": "Taşıyıcı ve çıkış mili Ø22 k6",
+    "malzeme": "42CrMo4 V",
+    "adet": 1
+   },
+   {
+    "no": 8,
+    "ad": "Rulman 6202 (15×35×11)",
+    "malzeme": "100Cr6",
+    "adet": 1
+   },
+   {
+    "no": 9,
+    "ad": "Rulman 6005 (25×47×12)",
+    "malzeme": "100Cr6",
+    "adet": 2
+   },
+   {
+    "no": 10,
+    "ad": "Keçe 15×24×5",
+    "malzeme": "FKM",
+    "adet": 2
+   },
+   {
+    "no": 11,
+    "ad": "Kama DIN 6885 A 6×6×28",
+    "malzeme": "C45",
+    "adet": 1
+   },
+   {
+    "no": 12,
+    "ad": "İmbus cıvata ISO 4762 M3×70",
+    "malzeme": "12.9",
+    "adet": 6
+   }
+  ],
+  "parca": [
+   {
+    "id": "cikis-govde",
+    "no": 1,
+    "ad": "Çıkış gövdesi, □90 flanş, Ø70 h7 pilot"
+   },
+   {
+    "id": "halka-govde",
+    "no": 2,
+    "ad": "Halka dişli gövdesi z72"
+   },
+   {
+    "id": "arka-kapak",
+    "no": 3,
+    "ad": "Arka kapak"
+   },
+   {
+    "id": "giris-mili",
+    "no": 4,
+    "ad": "Giriş mili Ø14, güneş dişli z18"
+   },
+   {
+    "id": "gezegen-1",
+    "no": 5,
+    "ad": "Gezegen dişli z27"
+   },
+   {
+    "id": "pim-1",
+    "no": 6,
+    "ad": "Gezegen pimi Ø8 m6"
+   },
+   {
+    "id": "gezegen-2",
+    "no": 5,
+    "ad": "Gezegen dişli z27"
+   },
+   {
+    "id": "pim-2",
+    "no": 6,
+    "ad": "Gezegen pimi Ø8 m6"
+   },
+   {
+    "id": "gezegen-3",
+    "no": 5,
+    "ad": "Gezegen dişli z27"
+   },
+   {
+    "id": "pim-3",
+    "no": 6,
+    "ad": "Gezegen pimi Ø8 m6"
+   },
+   {
+    "id": "tasiyici",
+    "no": 7,
+    "ad": "Taşıyıcı ve çıkış mili Ø22 k6"
+   },
+   {
+    "id": "rulman-giris",
+    "no": 8,
+    "ad": "Rulman 6202 (15×35×11)"
+   },
+   {
+    "id": "rulman-cikis-1",
+    "no": 9,
+    "ad": "Rulman 6005 (25×47×12)"
+   },
+   {
+    "id": "rulman-cikis-2",
+    "no": 9,
+    "ad": "Rulman 6005 (25×47×12)"
+   },
+   {
+    "id": "kece-giris",
+    "no": 10,
+    "ad": "Keçe 15×24×5"
+   },
+   {
+    "id": "kece-cikis",
+    "no": 10,
+    "ad": "Keçe 25×40×7"
+   },
+   {
+    "id": "kama",
+    "no": 11,
+    "ad": "Kama DIN 6885 A 6×6×28"
+   },
+   {
+    "id": "civata-1",
+    "no": 12,
+    "ad": "İmbus cıvata ISO 4762 M3×70"
+   },
+   {
+    "id": "civata-2",
+    "no": 12,
+    "ad": "İmbus cıvata ISO 4762 M3×70"
+   },
+   {
+    "id": "civata-3",
+    "no": 12,
+    "ad": "İmbus cıvata ISO 4762 M3×70"
+   },
+   {
+    "id": "civata-4",
+    "no": 12,
+    "ad": "İmbus cıvata ISO 4762 M3×70"
+   },
+   {
+    "id": "civata-5",
+    "no": 12,
+    "ad": "İmbus cıvata ISO 4762 M3×70"
+   },
+   {
+    "id": "civata-6",
+    "no": 12,
+    "ad": "İmbus cıvata ISO 4762 M3×70"
+   }
+  ],
+  "oran": 5.0,
+  "kutle_kg": 2.74,
+  "uzunluk_mm": 188.0,
+  "girisim_yok": true
+ },
+ "reduktorIki": {
+  "baslik": "İki kademe düz dişli redüktör · i = 12,5",
+  "bom": [
+   {
+    "no": 1,
+    "ad": "Üst gövde",
+    "malzeme": "EN-GJL-250",
+    "adet": 1
+   },
+   {
+    "no": 2,
+    "ad": "Alt gövde",
+    "malzeme": "EN-GJL-250",
+    "adet": 1
+   },
+   {
+    "no": 3,
+    "ad": "Muayene kapağı ve conta",
+    "malzeme": "S235 / NBR",
+    "adet": 1
+   },
+   {
+    "no": 4,
+    "ad": "Giriş mili, pinyon z17",
+    "malzeme": "16MnCr5",
+    "adet": 1
+   },
+   {
+    "no": 5,
+    "ad": "1. kademe çarkı z68",
+    "malzeme": "16MnCr5",
+    "adet": 1
+   },
+   {
+    "no": 6,
+    "ad": "Ara mil, pinyon z16",
+    "malzeme": "16MnCr5",
+    "adet": 1
+   },
+   {
+    "no": 7,
+    "ad": "2. kademe çarkı z50",
+    "malzeme": "42CrMo4",
+    "adet": 1
+   },
+   {
+    "no": 8,
+    "ad": "Çıkış mili",
+    "malzeme": "42CrMo4",
+    "adet": 1
+   },
+   {
+    "no": 9,
+    "ad": "Rulman 6206",
+    "malzeme": "100Cr6",
+    "adet": 2
+   },
+   {
+    "no": 10,
+    "ad": "Rulman 6208 (ara mil)",
+    "malzeme": "100Cr6",
+    "adet": 2
+   },
+   {
+    "no": 11,
+    "ad": "Konik makaralı rulman 30208",
+    "malzeme": "100Cr6",
+    "adet": 2
+   },
+   {
+    "no": 12,
+    "ad": "Keçe ve yan kapak",
+    "malzeme": "FKM / S235",
+    "adet": 2
+   }
+  ],
+  "parca": [
+   {
+    "id": "ust-govde",
+    "no": 1,
+    "ad": "Üst gövde"
+   },
+   {
+    "id": "alt-govde",
+    "no": 2,
+    "ad": "Alt gövde"
+   },
+   {
+    "id": "muayene-kapagi",
+    "no": 3,
+    "ad": "Muayene kapağı ve conta"
+   },
+   {
+    "id": "conta",
+    "no": 3,
+    "ad": "Muayene kapağı ve conta"
+   },
+   {
+    "id": "giris-mili",
+    "no": 4,
+    "ad": "Giriş mili, pinyon z17"
+   },
+   {
+    "id": "cark-68",
+    "no": 5,
+    "ad": "1. kademe çarkı z68"
+   },
+   {
+    "id": "ara-mil",
+    "no": 6,
+    "ad": "Ara mil, pinyon z16"
+   },
+   {
+    "id": "cark-50",
+    "no": 7,
+    "ad": "2. kademe çarkı z50"
+   },
+   {
+    "id": "cikis-mili",
+    "no": 8,
+    "ad": "Çıkış mili"
+   },
+   {
+    "id": "rulman-in-a",
+    "no": 9,
+    "ad": "Rulman 6206"
+   },
+   {
+    "id": "rulman-in-b",
+    "no": 9,
+    "ad": "Rulman 6206"
+   },
+   {
+    "id": "rulman-mid-a",
+    "no": 10,
+    "ad": "Rulman 6208 (ara mil)"
+   },
+   {
+    "id": "rulman-mid-b",
+    "no": 10,
+    "ad": "Rulman 6208 (ara mil)"
+   },
+   {
+    "id": "rulman-out-a",
+    "no": 11,
+    "ad": "Konik makaralı rulman 30208"
+   },
+   {
+    "id": "rulman-out-b",
+    "no": 11,
+    "ad": "Konik makaralı rulman 30208"
+   },
+   {
+    "id": "yan-kapak-in",
+    "no": 12,
+    "ad": "Keçe ve yan kapak"
+   },
+   {
+    "id": "kece-in",
+    "no": 12,
+    "ad": "Keçe ve yan kapak"
+   },
+   {
+    "id": "yan-kapak-out",
+    "no": 12,
+    "ad": "Keçe ve yan kapak"
+   },
+   {
+    "id": "kece-out",
+    "no": 12,
+    "ad": "Keçe ve yan kapak"
+   },
+   {
+    "id": "civata-1",
+    "no": 0,
+    "ad": "Altıgen cıvata M12×45"
+   },
+   {
+    "id": "civata-2",
+    "no": 0,
+    "ad": "Altıgen cıvata M12×45"
+   },
+   {
+    "id": "civata-3",
+    "no": 0,
+    "ad": "Altıgen cıvata M12×45"
+   },
+   {
+    "id": "civata-4",
+    "no": 0,
+    "ad": "Altıgen cıvata M12×45"
+   },
+   {
+    "id": "civata-5",
+    "no": 0,
+    "ad": "Altıgen cıvata M12×45"
+   },
+   {
+    "id": "civata-6",
+    "no": 0,
+    "ad": "Altıgen cıvata M12×45"
+   },
+   {
+    "id": "civata-7",
+    "no": 0,
+    "ad": "Altıgen cıvata M12×45"
+   },
+   {
+    "id": "civata-8",
+    "no": 0,
+    "ad": "Altıgen cıvata M12×45"
+   },
+   {
+    "id": "civata-9",
+    "no": 0,
+    "ad": "Altıgen cıvata M6×16"
+   },
+   {
+    "id": "civata-10",
+    "no": 0,
+    "ad": "Altıgen cıvata M6×16"
+   },
+   {
+    "id": "civata-11",
+    "no": 0,
+    "ad": "Altıgen cıvata M6×16"
+   },
+   {
+    "id": "civata-12",
+    "no": 0,
+    "ad": "Altıgen cıvata M6×16"
+   }
+  ],
+  "oran": 12.5,
+  "kutle_kg": 38.7,
+  "dis_olcu_mm": [
+   366,
+   222,
+   284
+  ],
+  "girisim_yok": true
+ },
+ "muhafaza": {
+  "baslik": "Sensör düğümü muhafazası",
+  "bom": [
+   {
+    "no": 1,
+    "ad": "Üst kapak",
+    "malzeme": "PC/ABS, V-0",
+    "adet": 1
+   },
+   {
+    "no": 2,
+    "ad": "Sensör düğümü kartı (KiCad)",
+    "malzeme": "FR-4 1,6 mm",
+    "adet": 1
+   },
+   {
+    "no": 3,
+    "ad": "Taban",
+    "malzeme": "PC/ABS, V-0",
+    "adet": 1
+   },
+   {
+    "no": 4,
+    "ad": "Vida ISO 4762 M3×20 (kart ve kapağı birlikte sıkar)",
+    "malzeme": "A2",
+    "adet": 4
+   }
+  ],
+  "parca": [
+   {
+    "id": "kapak",
+    "no": 1,
+    "ad": "Üst kapak"
+   },
+   {
+    "id": "kart",
+    "no": 2,
+    "ad": "Sensör düğümü kartı (KiCad)"
+   },
+   {
+    "id": "taban",
+    "no": 3,
+    "ad": "Taban"
+   },
+   {
+    "id": "vida-1",
+    "no": 4,
+    "ad": "Vida ISO 4762 M3×20 (kart ve kapağı birlikte sıkar)"
+   },
+   {
+    "id": "vida-2",
+    "no": 4,
+    "ad": "Vida ISO 4762 M3×20 (kart ve kapağı birlikte sıkar)"
+   },
+   {
+    "id": "vida-3",
+    "no": 4,
+    "ad": "Vida ISO 4762 M3×20 (kart ve kapağı birlikte sıkar)"
+   },
+   {
+    "id": "vida-4",
+    "no": 4,
+    "ad": "Vida ISO 4762 M3×20 (kart ve kapağı birlikte sıkar)"
+   }
+  ],
+  "dis_olcu_mm": [
+   109.0,
+   79.0,
+   28.5
+  ],
+  "kart_glb_ofset_m": [
+   -0.15,
+   0.0,
+   -0.135
+  ],
+  "kart_patlat_m": [
+   0,
+   0.032,
+   0
+  ],
+  "girisim_yok": true
+ },
+ "kart": {
+  "kart_mm": [
+   100.0,
+   70.0
+  ],
+  "katman": 2,
+  "kalinlik_mm": 1.6,
+  "footprint": 62,
+  "smd": 55,
+  "tht": 2,
+  "ped": 269,
+  "ag": 37,
+  "iz": 443,
+  "iz_mm": 1247,
+  "via": 78,
+  "erc": {
+   "ihlal": 0,
+   "hata": 0,
+   "uyari": 0
+  },
+  "drc": {
+   "ihlal": 0,
+   "baglanmamis": 0
+  },
+  "bom_kalem": 37,
+  "bom_adet": 57
+ }
+}

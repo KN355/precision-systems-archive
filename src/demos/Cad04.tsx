@@ -92,12 +92,12 @@ export default function Cad04() {
         <Panel title="Geçme tırnağı">
           <div className="space-y-4 p-4">
             <svg viewBox="0 0 280 120" className="w-full" role="img" aria-label="Geçme tırnağı konsol kirişi">
-              <rect x={10} y={ky - 30} width={30} height={70} fill="#1F2937" stroke="#2A3546" />
-              <path d={`M${kx} ${ky} L${ux} ${ky + egim * L * k * 0.5} L${ux} ${ky + egim * L * k * 0.5 + t * 6} L${kx} ${ky + t * 6} Z`} fill="#007CF0" fillOpacity={0.25} stroke="#007CF0" />
-              <path d={`M${ux} ${ky + egim * L * k * 0.5 + t * 6} l0 ${-t * 6 - 12} l-10 ${12}`} fill="none" stroke="#007CF0" />
-              <line x1={kx} x2={ux + 20} y1={ky} y2={ky} stroke="#64748B" strokeDasharray="3 3" />
-              <text x={(kx + ux) / 2} y={ky + t * 6 + 22} textAnchor="middle" fill="#94A3B8" fontSize={10} fontFamily="JetBrains Mono">L {nf(L, 0)} · t {nf(t, 1)} · b {b}</text>
-              <text x={ux + 6} y={ky + egim * L * k * 0.25} fill="#F59E0B" fontSize={10} fontFamily="JetBrains Mono">y {nf(y, 1)}</text>
+              <rect x={10} y={ky - 30} width={30} height={70} fill="#262626" stroke="#3A3A3A" />
+              <path d={`M${kx} ${ky} L${ux} ${ky + egim * L * k * 0.5} L${ux} ${ky + egim * L * k * 0.5 + t * 6} L${kx} ${ky + t * 6} Z`} fill="#C6F135" fillOpacity={0.25} stroke="#C6F135" />
+              <path d={`M${ux} ${ky + egim * L * k * 0.5 + t * 6} l0 ${-t * 6 - 12} l-10 ${12}`} fill="none" stroke="#C6F135" />
+              <line x1={kx} x2={ux + 20} y1={ky} y2={ky} stroke="#6B6B6B" strokeDasharray="3 3" />
+              <text x={(kx + ux) / 2} y={ky + t * 6 + 22} textAnchor="middle" fill="#9A9A9A" fontSize={10} fontFamily="JetBrains Mono">L {nf(L, 0)} · t {nf(t, 1)} · b {b}</text>
+              <text x={ux + 6} y={ky + egim * L * k * 0.25} fill="#D29922" fontSize={10} fontFamily="JetBrains Mono">y {nf(y, 1)}</text>
             </svg>
             <Slider label="Konsol boyu L" unit="mm" value={L} min={8} max={20} step={0.5} onChange={setL} fmt={(v) => nf(v, 1)} />
             <Slider label="Kök kalınlığı t" unit="mm" value={t} min={1} max={2.5} step={0.1} onChange={setT} fmt={(v) => nf(v, 1)} />

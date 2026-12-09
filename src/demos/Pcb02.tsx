@@ -62,7 +62,7 @@ const PARTS: Part[] = [
   { ref: 'C1–C4', parca: 'Tantal kondansatör', durum: 'Aktif', yedek: 'MLCC / polimer', uyum: 'Ayak uyumlu', risk: 'Düşük', x: 120, y: 30, w: 8, h: 5 },
 ]
 
-const RISK_C: Record<Risk, string> = { 'Yüksek': 'text-alert', 'Orta': 'text-[#F59E0B]', 'Düşük': 'text-ok', '—': 'text-dim' }
+const RISK_C: Record<Risk, string> = { 'Yüksek': 'text-alert', 'Orta': 'text-[#D29922]', 'Düşük': 'text-ok', '—': 'text-dim' }
 const pinY = (i: number) => 10 + (i - 1) * 2.54
 
 export default function Pcb02() {
@@ -95,24 +95,24 @@ export default function Pcb02() {
         <Panel title="Eurocard 160 × 100 mm · pin haritası">
           <div className="space-y-3 p-4">
             <svg viewBox="-2 -2 166 104" className="w-full rounded-md bg-base" role="img" aria-label="Kart yerleşimi ve konnektör pinleri">
-              <rect x={0} y={0} width={160} height={100} rx={1.5} fill="#1B2A1F" stroke="#2A3546" strokeWidth={0.4} />
+              <rect x={0} y={0} width={160} height={100} rx={1.5} fill="#1B2A1F" stroke="#3A3A3A" strokeWidth={0.4} />
               {/* ratsnest: seçili pinden bağlı parçalara */}
               {pin && parts.map((r) => {
                 const p = PARTS.find((x) => x.ref === r)
                 if (!p) return null
                 const px = pin.row === 'a' ? 150 : 155
-                return <line key={r} x1={px} y1={pinY(pin.i)} x2={p.x + p.w / 2} y2={p.y + p.h / 2} stroke="#007CF0" strokeWidth={0.35} strokeDasharray="1.2 1" opacity={0.9} />
+                return <line key={r} x1={px} y1={pinY(pin.i)} x2={p.x + p.w / 2} y2={p.y + p.h / 2} stroke="#C6F135" strokeWidth={0.35} strokeDasharray="1.2 1" opacity={0.9} />
               })}
               {PARTS.map((p) => {
                 const on = parts.includes(p.ref)
                 return (
                   <g key={p.ref}>
-                    <rect x={p.x} y={p.y} width={p.w} height={p.h} rx={0.6} fill={on ? '#0B2540' : '#0F172A'} stroke={on ? '#007CF0' : p.durum === 'Ömür sonu' ? '#FF6347' : '#475569'} strokeWidth={on ? 0.6 : 0.35} />
-                    <text x={p.x + p.w / 2} y={p.y + p.h / 2 + 1.2} textAnchor="middle" fill={on ? '#F8FAFC' : '#94A3B8'} fontSize={3.2} fontFamily="JetBrains Mono">{p.ref}</text>
+                    <rect x={p.x} y={p.y} width={p.w} height={p.h} rx={0.6} fill={on ? '#0B2540' : '#0F0F0F'} stroke={on ? '#C6F135' : p.durum === 'Ömür sonu' ? '#F85149' : '#6B6B6B'} strokeWidth={on ? 0.6 : 0.35} />
+                    <text x={p.x + p.w / 2} y={p.y + p.h / 2 + 1.2} textAnchor="middle" fill={on ? '#F5F5F5' : '#9A9A9A'} fontSize={3.2} fontFamily="JetBrains Mono">{p.ref}</text>
                   </g>
                 )
               })}
-              <rect x={147} y={6} width={11} height={88} rx={0.8} fill="#0B0F17" stroke="#2A3546" strokeWidth={0.3} />
+              <rect x={147} y={6} width={11} height={88} rx={0.8} fill="#0A0A0A" stroke="#3A3A3A" strokeWidth={0.3} />
               {(['a', 'c'] as const).map((row) =>
                 Array.from({ length: 32 }, (_, k) => {
                   const i = k + 1
@@ -125,7 +125,7 @@ export default function Pcb02() {
                       cx={row === 'a' ? 150 : 155}
                       cy={pinY(i)}
                       r={sel ? 1.1 : 0.85}
-                      fill={sel ? '#007CF0' : same ? '#60A5FA' : n === 'NC' ? '#334155' : '#C08040'}
+                      fill={sel ? '#C6F135' : same ? '#58A6FF' : n === 'NC' ? '#3A3A3A' : '#C08040'}
                       className="cursor-pointer"
                       onClick={() => setPin({ row, i })}
                     >
@@ -134,8 +134,8 @@ export default function Pcb02() {
                   )
                 }),
               )}
-              <text x={150} y={4.5} textAnchor="middle" fill="#94A3B8" fontSize={2.8} fontFamily="JetBrains Mono">a</text>
-              <text x={155} y={4.5} textAnchor="middle" fill="#94A3B8" fontSize={2.8} fontFamily="JetBrains Mono">c</text>
+              <text x={150} y={4.5} textAnchor="middle" fill="#9A9A9A" fontSize={2.8} fontFamily="JetBrains Mono">a</text>
+              <text x={155} y={4.5} textAnchor="middle" fill="#9A9A9A" fontSize={2.8} fontFamily="JetBrains Mono">c</text>
             </svg>
             <div className="mono flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-dim">
               <span>Bağlı parçalar: <span className="text-ink">{parts.length ? parts.join(', ') : '—'}</span></span>
@@ -151,7 +151,7 @@ export default function Pcb02() {
             rows={rows.map((p) => [
               <span className={`mono ${parts.includes(p.ref) ? 'text-accent' : ''}`}>{p.ref}</span>,
               <span className="text-xs">{p.parca}</span>,
-              <span className={`text-xs ${p.durum === 'Ömür sonu' ? 'text-alert' : p.durum === 'Son alım' ? 'text-[#F59E0B]' : 'text-mute'}`}>{p.durum}</span>,
+              <span className={`text-xs ${p.durum === 'Ömür sonu' ? 'text-alert' : p.durum === 'Son alım' ? 'text-[#D29922]' : 'text-mute'}`}>{p.durum}</span>,
               <span className="text-xs text-mute">{p.yedek}{p.uyum !== '—' && <span className="block text-dim">{p.uyum}</span>}</span>,
               <span className={`mono text-xs ${RISK_C[p.risk]}`}>{p.risk}</span>,
             ])}

@@ -32,9 +32,9 @@ export const STACK = [
 type L = 'L1' | 'L2' | 'L3' | 'L4' | 'L5' | 'L6'
 const KATMAN: { k: L; ad: string; renk: string }[] = [
   { k: 'L1', ad: 'Üst sinyal', renk: '#C08040' },
-  { k: 'L2', ad: 'GND düzlemi', renk: '#3B82F6' },
+  { k: 'L2', ad: 'GND düzlemi', renk: '#58A6FF' },
   { k: 'L3', ad: 'İç sinyal', renk: '#14B8A6' },
-  { k: 'L4', ad: 'Güç düzlemleri', renk: '#F59E0B' },
+  { k: 'L4', ad: 'Güç düzlemleri', renk: '#D29922' },
   { k: 'L5', ad: 'GND düzlemi', renk: '#6366F1' },
   { k: 'L6', ad: 'Alt sinyal', renk: '#E879F9' },
 ]
@@ -112,7 +112,7 @@ export default function Pcb01() {
               ))}
             </div>
             <svg viewBox="-4 -4 228 148" className="w-full rounded-md bg-base" role="img" aria-label="Kart katmanları">
-              <rect x={0} y={0} width={220} height={140} rx={3} fill="#1B2A1F" stroke="#2A3546" strokeWidth={0.6} />
+              <rect x={0} y={0} width={220} height={140} rx={3} fill="#1B2A1F" stroke="#3A3A3A" strokeWidth={0.6} />
 
               {/* L6 alt sinyal */}
               <g opacity={op('L6') * 0.9} stroke="#E879F9" strokeWidth={0.7} fill="none">
@@ -124,13 +124,13 @@ export default function Pcb01() {
               </g>
               {/* L4 güç bölgeleri */}
               <g opacity={op('L4')}>
-                <rect x={3} y={3} width={60} height={20} fill="#F59E0B" opacity={0.28} />
-                <rect x={130} y={3} width={87} height={92} fill="#F59E0B" opacity={0.22} />
+                <rect x={3} y={3} width={60} height={20} fill="#D29922" opacity={0.28} />
+                <rect x={130} y={3} width={87} height={92} fill="#D29922" opacity={0.22} />
                 <rect x={78} y={44} width={48} height={42} fill="#FBBF24" opacity={0.3} />
                 <rect x={40} y={26} width={36} height={30} fill="#FCD34D" opacity={0.24} />
                 <rect x={8} y={124} width={106} height={13} fill="#F97316" opacity={0.28} />
                 {[['24 V', 33, 15], ['24 V röle', 174, 90], ['3V3', 102, 84], ['5 V', 58, 53], ['24 V yalıtık saha', 61, 133]].map(([tx, x, y]) => (
-                  <text key={tx as string} x={x as number} y={y as number} textAnchor="middle" fill="#F59E0B" fontSize={4} fontFamily="JetBrains Mono">{tx}</text>
+                  <text key={tx as string} x={x as number} y={y as number} textAnchor="middle" fill="#D29922" fontSize={4} fontFamily="JetBrains Mono">{tx}</text>
                 ))}
               </g>
               {/* L3 iç sinyal */}
@@ -139,15 +139,15 @@ export default function Pcb01() {
               </g>
               {/* L2 GND: via çevresinde boşluk, yalıtım yarığında kesik */}
               <g opacity={op('L2') * 0.24}>
-                <path d="M3 3 H217 V137 H3 Z M8 118 H114 V123 H8 Z" fill="#3B82F6" fillRule="evenodd" />
+                <path d="M3 3 H217 V137 H3 Z M8 118 H114 V123 H8 Z" fill="#58A6FF" fillRule="evenodd" />
               </g>
               <g opacity={op('L2')}>
                 {VIAS.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={1.1} fill="#1B2A1F" />)}
               </g>
 
               {/* bileşenler ve L1 */}
-              <rect x={8} y={119.2} width={106} height={2.6} fill="#0B0F17" />
-              <g fill="#0F172A" stroke="#475569" strokeWidth={0.4}>
+              <rect x={8} y={119.2} width={106} height={2.6} fill="#0A0A0A" />
+              <g fill="#0F0F0F" stroke="#6B6B6B" strokeWidth={0.4}>
                 <rect x={100} y={60} width={20} height={20} rx={0.6} />
                 <rect x={52} y={32} width={16} height={16} rx={0.4} />
                 <rect x={0} y={25} width={16} height={18} />
@@ -161,18 +161,18 @@ export default function Pcb01() {
                 {DI.map((d, i) => <path key={i} d={d} />)}
                 <path d="M26 7 L20 7 L20 20 L40 20 L60 20 L80 20 L80 44" strokeWidth={1.6} />
               </g>
-              <g opacity={op('L1')} stroke={hl ? '#F8FAFC' : '#C08040'} strokeWidth={hl ? 0.7 : 0.55} fill="none">
+              <g opacity={op('L1')} stroke={hl ? '#F5F5F5' : '#C08040'} strokeWidth={hl ? 0.7 : 0.55} fill="none">
                 <path d="M100 64 L90 64 L76 50 L76 41.5 L68 41.5" />
                 <path d="M100 65.5 L89.4 65.5 L74.5 50.6 L74.5 43 L68 43" />
                 <path d="M52 39 L30 39 L24 33 L16 33" />
                 <path d="M52 40.5 L29.4 40.5 L23.4 34.5 L16 34.5" />
               </g>
               <g opacity={on.L1 || on.L6 || on.L3 ? 1 : 0.6}>
-                {VIAS.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={0.6} fill="#C08040" stroke="#0B0F17" strokeWidth={0.2} />)}
+                {VIAS.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={0.6} fill="#C08040" stroke="#0A0A0A" strokeWidth={0.2} />)}
               </g>
-              {[[6, 6], [214, 6], [6, 134], [214, 134]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={2.4} fill="#0B0F17" stroke="#C08040" strokeWidth={0.5} />)}
+              {[[6, 6], [214, 6], [6, 134], [214, 134]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={2.4} fill="#0A0A0A" stroke="#C08040" strokeWidth={0.5} />)}
 
-              <g fill="#94A3B8" fontSize={3.6} fontFamily="JetBrains Mono" textAnchor="middle">
+              <g fill="#9A9A9A" fontSize={3.6} fontFamily="JetBrains Mono" textAnchor="middle">
                 <text x={110} y={71}>MCU</text>
                 <text x={110} y={75}>LQFP-144</text>
                 <text x={60} y={41}>PHY</text>
@@ -181,7 +181,7 @@ export default function Pcb01() {
                 <text x={202} y={99}>8 × röle</text>
                 <text x={155} y={111}>MOSFET</text>
                 <text x={61} y={109.5}>16 × optokuplör</text>
-                <text x={61} y={117} fill="#F59E0B">yalıtım yarığı 2,0 mm</text>
+                <text x={61} y={117} fill="#D29922">yalıtım yarığı 2,0 mm</text>
               </g>
             </svg>
             <p className="text-xs leading-relaxed text-dim">16 dijital giriş izi basamaklı yönlendirilir: j. iz y = 86 + 1,2·j hizasında döner, böylece aynı katmanda hiçbir iz kesişmez. GND düzlemleri yalıtım yarığında kesilir; saha tarafı kendi beslemesinden çalışır.</p>
@@ -199,8 +199,8 @@ export default function Pcb01() {
                 return (
                   <g key={i}>
                     <rect x={10} y={y0 + 2} width={170} height={hh} fill={fill} opacity={x.tip === 'cu' ? 0.95 : 0.8} />
-                    <text x={190} y={y0 + 2 + hh / 2 + 3} fill={x.tip === 'cu' ? '#F8FAFC' : '#94A3B8'} fontSize={9} fontFamily="JetBrains Mono">{x.ad}</text>
-                    <text x={350} y={y0 + 2 + hh / 2 + 3} textAnchor="end" fill="#64748B" fontSize={9} fontFamily="JetBrains Mono">{nf(x.k, 3)}</text>
+                    <text x={190} y={y0 + 2 + hh / 2 + 3} fill={x.tip === 'cu' ? '#F5F5F5' : '#9A9A9A'} fontSize={9} fontFamily="JetBrains Mono">{x.ad}</text>
+                    <text x={350} y={y0 + 2 + hh / 2 + 3} textAnchor="end" fill="#6B6B6B" fontSize={9} fontFamily="JetBrains Mono">{nf(x.k, 3)}</text>
                   </g>
                 )
               })}

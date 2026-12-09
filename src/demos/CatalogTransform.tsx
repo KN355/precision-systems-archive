@@ -123,7 +123,7 @@ export default function CatalogTransform() {
         right={
           <div className="flex items-center gap-2">
             {res && <Seg size="sm" value={view} onChange={setView} options={[{ v: 'fixed', l: 'Düzeltilenler' }, { v: 'all', l: 'Tümü' }]} />}
-            <button type="button" onClick={run} className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-white hover:bg-accent/90">
+            <button type="button" onClick={run} className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-on-accent hover:bg-accent-hi">
               <Play size={14} />{res ? 'Yeniden çalıştır' : `${nf(raw.length)} satırı dönüştür`}
             </button>
           </div>

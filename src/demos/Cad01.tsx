@@ -75,7 +75,7 @@ export function minWall(hs: Hole[]) {
   return { cifts, yuz, enAz: Math.min(cifts[0]?.et ?? Infinity, ...yuz.map((y) => y.et)) }
 }
 
-const RENK: Record<Devre, string> = { P: '#FF6347', T: '#3B82F6', A: '#F59E0B', B: '#14B8A6' }
+const RENK: Record<Devre, string> = { P: '#F85149', T: '#58A6FF', A: '#D29922', B: '#14B8A6' }
 const AD: Record<Devre, string> = { P: 'Basınç', T: 'Tank', A: 'A hattı', B: 'B hattı' }
 
 // Blok koordinatı (x, y, z yukarı) → three (x, z yukarı, y derinlik), merkezlenmiş
@@ -228,7 +228,7 @@ export default function Cad01() {
                 <div key={c.a + c.b} className="grid grid-cols-[1fr_1fr_64px] items-center gap-2">
                   <span className="mono text-[11px] text-mute">{c.a} ↔ {c.b}</span>
                   <div className="h-2 overflow-hidden rounded-sm bg-base">
-                    <div className="h-full rounded-sm" style={{ width: `${Math.max(2, Math.min(100, (c.et / 20) * 100))}%`, background: c.et < 0 ? '#FF6347' : c.et < MIN_ET ? '#F59E0B' : '#22C55E' }} />
+                    <div className="h-full rounded-sm" style={{ width: `${Math.max(2, Math.min(100, (c.et / 20) * 100))}%`, background: c.et < 0 ? '#F85149' : c.et < MIN_ET ? '#D29922' : '#3FB950' }} />
                   </div>
                   <span className={`mono tabular text-right text-xs ${c.et < MIN_ET ? 'text-alert' : 'text-ink'}`}>{nf(c.et, 1)} mm</span>
                 </div>

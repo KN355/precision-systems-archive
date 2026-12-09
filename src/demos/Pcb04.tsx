@@ -126,14 +126,14 @@ export default function Pcb04() {
                 { x: 304, t: '24 bit ADC', s: `0x${sec.kod.toString(16).toUpperCase().padStart(6, '0')}` },
               ].map((b, i) => (
                 <g key={i}>
-                  <rect x={b.x} y={22} width={88} height={44} rx={4} fill="#0B0F17" stroke={i === 0 && hata ? '#FF6347' : '#2A3546'} />
-                  <text x={b.x + 44} y={40} textAnchor="middle" fill="#F8FAFC" fontSize={10} fontFamily="JetBrains Mono">{b.t}</text>
-                  <text x={b.x + 44} y={56} textAnchor="middle" fill={i === 3 ? '#007CF0' : '#94A3B8'} fontSize={10} fontFamily="JetBrains Mono">{b.s}</text>
-                  {i < 3 && <path d={`M${b.x + 88} 44 L${b.x + 100} 44`} stroke="#007CF0" markerEnd="url(#ok4)" />}
+                  <rect x={b.x} y={22} width={88} height={44} rx={4} fill="#0A0A0A" stroke={i === 0 && hata ? '#F85149' : '#3A3A3A'} />
+                  <text x={b.x + 44} y={40} textAnchor="middle" fill="#F5F5F5" fontSize={10} fontFamily="JetBrains Mono">{b.t}</text>
+                  <text x={b.x + 44} y={56} textAnchor="middle" fill={i === 3 ? '#C6F135' : '#9A9A9A'} fontSize={10} fontFamily="JetBrains Mono">{b.s}</text>
+                  {i < 3 && <path d={`M${b.x + 88} 44 L${b.x + 100} 44`} stroke="#C6F135" markerEnd="url(#ok4)" />}
                 </g>
               ))}
-              <defs><marker id="ok4" markerWidth={6} markerHeight={6} refX={5} refY={3} orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#007CF0" /></marker></defs>
-              <text x={200} y={88} textAnchor="middle" fill="#64748B" fontSize={9} fontFamily="JetBrains Mono">Vref 5,000 V · LSB 0,298 µV · galvanik yalıtımlı SPI</text>
+              <defs><marker id="ok4" markerWidth={6} markerHeight={6} refX={5} refY={3} orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#C6F135" /></marker></defs>
+              <text x={200} y={88} textAnchor="middle" fill="#6B6B6B" fontSize={9} fontFamily="JetBrains Mono">Vref 5,000 V · LSB 0,298 µV · galvanik yalıtımlı SPI</text>
             </svg>
 
             <div>

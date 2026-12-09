@@ -26,7 +26,8 @@ export function histogram(data: Uint8ClampedArray): Hist {
   return { bins, patlak, ezik, ort: top / n, p5: yuzde(0.05), p95: yuzde(0.95) }
 }
 
-const KAYNAK = { kil: 'media/vis-01-clay-sm.webp', son: 'media/vis-01-final-sm.webp' }
+// Aynı FreeCAD modeli, aynı kamera: kil (mat gri) ışık denemesi ve son malzemeli Cycles render'ı (hardware/blender).
+const KAYNAK = { kil: 'render/reduktor-iki-kil-sm.webp', son: 'render/reduktor-iki-urun-sm.webp' }
 
 function useHist(src: string) {
   const [h, setH] = useState<Hist | null>(null)
@@ -54,13 +55,13 @@ function Grafik({ h, renk }: { h: Hist; renk: string }) {
   const d = h.bins.map((v, i) => `${i === 0 ? 'M' : 'L'}${i} ${100 - Math.min(100, (v / max) * 100)}`).join(' ')
   return (
     <svg viewBox="0 0 256 112" className="w-full" preserveAspectRatio="none" role="img" aria-label="Parlaklık histogramı">
-      <rect x={0} y={0} width={6} height={100} fill="#FF6347" fillOpacity={0.12} />
-      <rect x={250} y={0} width={6} height={100} fill="#FF6347" fillOpacity={0.12} />
+      <rect x={0} y={0} width={6} height={100} fill="#F85149" fillOpacity={0.12} />
+      <rect x={250} y={0} width={6} height={100} fill="#F85149" fillOpacity={0.12} />
       <path d={`${d} L255 100 L0 100 Z`} fill={renk} fillOpacity={0.25} stroke={renk} strokeWidth={1} vectorEffect="non-scaling-stroke" />
-      <line x1={h.p5} x2={h.p5} y1={0} y2={100} stroke="#94A3B8" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
-      <line x1={h.p95} x2={h.p95} y1={0} y2={100} stroke="#94A3B8" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
-      <text x={2} y={110} fill="#64748B" fontSize={8} fontFamily="JetBrains Mono">0</text>
-      <text x={254} y={110} textAnchor="end" fill="#64748B" fontSize={8} fontFamily="JetBrains Mono">255</text>
+      <line x1={h.p5} x2={h.p5} y1={0} y2={100} stroke="#9A9A9A" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
+      <line x1={h.p95} x2={h.p95} y1={0} y2={100} stroke="#9A9A9A" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
+      <text x={2} y={110} fill="#6B6B6B" fontSize={8} fontFamily="JetBrains Mono">0</text>
+      <text x={254} y={110} textAnchor="end" fill="#6B6B6B" fontSize={8} fontFamily="JetBrains Mono">255</text>
     </svg>
   )
 }
@@ -109,8 +110,8 @@ export default function Vis01() {
                 if (e.key === 'ArrowRight') setX((v) => Math.min(100, v + 2))
               }}
             >
-              <img src="media/vis-01-final.webp" alt="Son render" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
-              <img src="media/vis-01-clay.webp" alt="Kil ışık denemesi" className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }} draggable={false} />
+              <img src="render/reduktor-iki-urun.webp" alt="Son render" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+              <img src="render/reduktor-iki-kil.webp" alt="Kil ışık denemesi" className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }} draggable={false} />
               <div className="absolute inset-y-0 w-px bg-white/80" style={{ left: `${x}%` }}>
                 <div className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-base/80 text-[11px] text-ink">⇔</div>
               </div>
@@ -122,7 +123,7 @@ export default function Vis01() {
 
         <Panel title="Parlaklık histogramı" right={<Seg size="sm" value={hangi} onChange={setHangi} options={[{ v: 'son', l: 'Son' }, { v: 'kil', l: 'Kil' }]} />}>
           <div className="space-y-4 p-4">
-            {h ? <Grafik h={h} renk={hangi === 'son' ? '#007CF0' : '#94A3B8'} /> : <div className="h-28 animate-pulse rounded bg-line" />}
+            {h ? <Grafik h={h} renk={hangi === 'son' ? '#C6F135' : '#9A9A9A'} /> : <div className="h-28 animate-pulse rounded bg-line" />}
             <div className="mono rounded-md border border-line bg-base p-3 text-[12px] leading-relaxed text-mute">
               L = 0,2126 R + 0,7152 G + 0,0722 B<br />
               Kırmızı şeritler: patlak (≥ 250) ve ezik (≤ 5) bölge<br />

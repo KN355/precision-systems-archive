@@ -57,7 +57,7 @@ export function Seg<T extends string>({ value, options, onChange, size = 'md' }:
           type="button"
           onClick={() => onChange(o.v)}
           aria-pressed={value === o.v}
-          className={`rounded-[5px] ${size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm'} transition-colors ${value === o.v ? 'bg-accent text-white' : 'text-mute hover:text-ink'}`}
+          className={`rounded-[5px] ${size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm'} transition-colors ${value === o.v ? 'bg-accent text-on-accent' : 'text-mute hover:text-ink'}`}
         >
           {o.l}
         </button>

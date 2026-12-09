@@ -98,7 +98,7 @@ export default function ProfitDashboard() {
               <div key={b.k} className="grid grid-cols-[110px_1fr_120px] items-center gap-3">
                 <span className="mono text-[11px] text-mute">{b.k}</span>
                 <div className="h-5 overflow-hidden rounded-sm bg-base">
-                  <div className="h-full rounded-sm" style={{ width: `${(b.t / toplam) * 100}%`, background: i >= 3 ? '#FF6347' : i === 2 ? '#F59E0B' : '#007CF0', opacity: 0.85 }} />
+                  <div className="h-full rounded-sm" style={{ width: `${(b.t / toplam) * 100}%`, background: i >= 3 ? '#F85149' : i === 2 ? '#D29922' : '#C6F135', opacity: 0.85 }} />
                 </div>
                 <span className="mono tabular text-right text-xs text-ink">{tl(b.t, 0)}<span className="ml-1.5 text-dim">{b.n}</span></span>
               </div>
@@ -111,8 +111,8 @@ export default function ProfitDashboard() {
           <div className="p-4">
             <svg viewBox={`0 0 ${W} ${H}`} className="h-[180px] w-full" preserveAspectRatio="none" role="img" aria-label="Nakit bakiye projeksiyonu">
               {minB < 0 && <rect x={0} y={y(0)} width={W} height={H - y(0)} fill="#FF634712" />}
-              <line x1={0} x2={W} y1={y(0)} y2={y(0)} stroke="#2A3546" strokeDasharray="4 4" />
-              <path d={path} fill="none" stroke="#007CF0" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+              <line x1={0} x2={W} y1={y(0)} y2={y(0)} stroke="#3A3A3A" strokeDasharray="4 4" />
+              <path d={path} fill="none" stroke="#C6F135" strokeWidth={2} vectorEffect="non-scaling-stroke" />
             </svg>
             <div className="mono mt-2 flex justify-between text-[11px] text-dim"><span>Bugün</span><span>+15 gün (maaş/vergi)</span><span>+30 gün</span></div>
             {negGun ? (

@@ -57,7 +57,7 @@ export function schedule(jobs: Job[], perDay: number) {
   return { slots, res, yuk, span }
 }
 
-const COLORS = ['#007CF0', '#3B82F6', '#0EA5E9', '#6366F1', '#14B8A6', '#2563EB', '#0891B2', '#4F46E5', '#0284C7', '#1D4ED8']
+const COLORS = ['#C6F135', '#58A6FF', '#0EA5E9', '#6366F1', '#14B8A6', '#2563EB', '#0891B2', '#4F46E5', '#0284C7', '#1D4ED8']
 
 export default function ShopFloor() {
   const [vardiya, setVardiya] = useState<'1' | '2'>('1')
@@ -108,9 +108,9 @@ export default function ShopFloor() {
                         className="mono absolute top-1 flex h-6 items-center overflow-hidden rounded-[3px] px-1.5 text-[10px] text-white transition-opacity"
                         style={{
                           left: `${s.bas * W}%`, width: `${(s.bit - s.bas) * W}%`,
-                          background: late ? '#FF6347' : COLORS[ji % COLORS.length],
+                          background: late ? '#F85149' : COLORS[ji % COLORS.length],
                           opacity: hover && hover !== s.job ? 0.25 : 1,
-                          outline: hover === s.job ? '1px solid #F8FAFC' : 'none',
+                          outline: hover === s.job ? '1px solid #F5F5F5' : 'none',
                         }}
                       >
                         {s.job.slice(3)}
@@ -144,7 +144,7 @@ export default function ShopFloor() {
               <div key={y.m} className="grid grid-cols-[80px_1fr_56px] items-center gap-3">
                 <span className="mono text-[11px] text-mute">{y.m}</span>
                 <div className="h-3 overflow-hidden rounded-sm bg-base">
-                  <div className="h-full rounded-sm" style={{ width: `${(y.h / span) * 100}%`, background: y.m === darbogaz.m ? '#FF6347' : '#007CF0' }} />
+                  <div className="h-full rounded-sm" style={{ width: `${(y.h / span) * 100}%`, background: y.m === darbogaz.m ? '#F85149' : '#C6F135' }} />
                 </div>
                 <span className="mono tabular text-right text-xs text-ink">{y.h} sa</span>
               </div>

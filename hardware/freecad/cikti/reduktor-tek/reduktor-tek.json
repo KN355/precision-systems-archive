@@ -1,0 +1,337 @@
+{
+ "ad": "reduktor-tek",
+ "baslik": "Tek kademe planet redüktör · i = 5",
+ "bom": [
+  {
+   "no": 1,
+   "ad": "Çıkış gövdesi, □90 flanş, Ø70 h7 pilot",
+   "malzeme": "EN AW-6082 T6",
+   "adet": 1
+  },
+  {
+   "no": 2,
+   "ad": "Halka dişli gövdesi z72",
+   "malzeme": "42CrMo4 V",
+   "adet": 1
+  },
+  {
+   "no": 3,
+   "ad": "Arka kapak",
+   "malzeme": "EN AW-6082 T6",
+   "adet": 1
+  },
+  {
+   "no": 4,
+   "ad": "Giriş mili Ø14, güneş dişli z18",
+   "malzeme": "18CrNiMo7-6",
+   "adet": 1
+  },
+  {
+   "no": 5,
+   "ad": "Gezegen dişli z27",
+   "malzeme": "18CrNiMo7-6",
+   "adet": 3
+  },
+  {
+   "no": 6,
+   "ad": "Gezegen pimi Ø8 m6",
+   "malzeme": "100Cr6",
+   "adet": 3
+  },
+  {
+   "no": 7,
+   "ad": "Taşıyıcı ve çıkış mili Ø22 k6",
+   "malzeme": "42CrMo4 V",
+   "adet": 1
+  },
+  {
+   "no": 8,
+   "ad": "Rulman 6202 (15×35×11)",
+   "malzeme": "100Cr6",
+   "adet": 1
+  },
+  {
+   "no": 9,
+   "ad": "Rulman 6005 (25×47×12)",
+   "malzeme": "100Cr6",
+   "adet": 2
+  },
+  {
+   "no": 10,
+   "ad": "Keçe 15×24×5",
+   "malzeme": "FKM",
+   "adet": 2
+  },
+  {
+   "no": 11,
+   "ad": "Kama DIN 6885 A 6×6×28",
+   "malzeme": "C45",
+   "adet": 1
+  },
+  {
+   "no": 12,
+   "ad": "İmbus cıvata ISO 4762 M3×70",
+   "malzeme": "12.9",
+   "adet": 6
+  }
+ ],
+ "parcalar": [
+  {
+   "id": "cikis-govde",
+   "no": 1,
+   "ad": "Çıkış gövdesi, □90 flanş, Ø70 h7 pilot",
+   "hacim_mm3": 262566.6,
+   "patlat": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "halka-govde",
+   "no": 2,
+   "ad": "Halka dişli gövdesi z72",
+   "hacim_mm3": 76928.9,
+   "patlat": [
+    0,
+    0,
+    -110
+   ]
+  },
+  {
+   "id": "arka-kapak",
+   "no": 3,
+   "ad": "Arka kapak",
+   "hacim_mm3": 78688.4,
+   "patlat": [
+    0,
+    0,
+    -170
+   ]
+  },
+  {
+   "id": "giris-mili",
+   "no": 4,
+   "ad": "Giriş mili Ø14, güneş dişli z18",
+   "hacim_mm3": 12600.7,
+   "patlat": [
+    0,
+    0,
+    -245
+   ]
+  },
+  {
+   "id": "gezegen-1",
+   "no": 5,
+   "ad": "Gezegen dişli z27",
+   "hacim_mm3": 9233.1,
+   "patlat": [
+    38.0,
+    0.0,
+    -110
+   ]
+  },
+  {
+   "id": "pim-1",
+   "no": 6,
+   "ad": "Gezegen pimi Ø8 m6",
+   "hacim_mm3": 1457.7,
+   "patlat": [
+    14.0,
+    0.0,
+    -62
+   ]
+  },
+  {
+   "id": "gezegen-2",
+   "no": 5,
+   "ad": "Gezegen dişli z27",
+   "hacim_mm3": 9233.1,
+   "patlat": [
+    -18.999999999999993,
+    32.908965343808674,
+    -110
+   ]
+  },
+  {
+   "id": "pim-2",
+   "no": 6,
+   "ad": "Gezegen pimi Ø8 m6",
+   "hacim_mm3": 1457.7,
+   "patlat": [
+    -6.9999999999999964,
+    12.124355652982143,
+    -62
+   ]
+  },
+  {
+   "id": "gezegen-3",
+   "no": 5,
+   "ad": "Gezegen dişli z27",
+   "hacim_mm3": 9233.1,
+   "patlat": [
+    -19.000000000000018,
+    -32.90896534380866,
+    -110
+   ]
+  },
+  {
+   "id": "pim-3",
+   "no": 6,
+   "ad": "Gezegen pimi Ø8 m6",
+   "hacim_mm3": 1457.7,
+   "patlat": [
+    -7.000000000000006,
+    -12.124355652982139,
+    -62
+   ]
+  },
+  {
+   "id": "tasiyici",
+   "no": 7,
+   "ad": "Taşıyıcı ve çıkış mili Ø22 k6",
+   "hacim_mm3": 73411.1,
+   "patlat": [
+    0,
+    0,
+    -62
+   ]
+  },
+  {
+   "id": "rulman-giris",
+   "no": 8,
+   "ad": "Rulman 6202 (15×35×11)",
+   "hacim_mm3": 7204.5,
+   "patlat": [
+    0,
+    0,
+    -205
+   ]
+  },
+  {
+   "id": "rulman-cikis-1",
+   "no": 9,
+   "ad": "Rulman 6005 (25×47×12)",
+   "hacim_mm3": 12451.9,
+   "patlat": [
+    0,
+    0,
+    -40
+   ]
+  },
+  {
+   "id": "rulman-cikis-2",
+   "no": 9,
+   "ad": "Rulman 6005 (25×47×12)",
+   "hacim_mm3": 12451.9,
+   "patlat": [
+    0,
+    0,
+    -18
+   ]
+  },
+  {
+   "id": "kece-giris",
+   "no": 10,
+   "ad": "Keçe 15×24×5",
+   "hacim_mm3": 749.8,
+   "patlat": [
+    0,
+    0,
+    -222
+   ]
+  },
+  {
+   "id": "kece-cikis",
+   "no": 10,
+   "ad": "Keçe 25×40×7",
+   "hacim_mm3": 2015.1,
+   "patlat": [
+    0,
+    0,
+    70
+   ]
+  },
+  {
+   "id": "kama",
+   "no": 11,
+   "ad": "Kama DIN 6885 A 6×6×28",
+   "hacim_mm3": 961.6,
+   "patlat": [
+    22,
+    0,
+    60
+   ]
+  },
+  {
+   "id": "civata-1",
+   "no": 12,
+   "ad": "İmbus cıvata ISO 4762 M3×70",
+   "hacim_mm3": 535.3,
+   "patlat": [
+    0,
+    0,
+    -300
+   ]
+  },
+  {
+   "id": "civata-2",
+   "no": 12,
+   "ad": "İmbus cıvata ISO 4762 M3×70",
+   "hacim_mm3": 535.3,
+   "patlat": [
+    0,
+    0,
+    -300
+   ]
+  },
+  {
+   "id": "civata-3",
+   "no": 12,
+   "ad": "İmbus cıvata ISO 4762 M3×70",
+   "hacim_mm3": 535.3,
+   "patlat": [
+    0,
+    0,
+    -300
+   ]
+  },
+  {
+   "id": "civata-4",
+   "no": 12,
+   "ad": "İmbus cıvata ISO 4762 M3×70",
+   "hacim_mm3": 535.3,
+   "patlat": [
+    0,
+    0,
+    -300
+   ]
+  },
+  {
+   "id": "civata-5",
+   "no": 12,
+   "ad": "İmbus cıvata ISO 4762 M3×70",
+   "hacim_mm3": 535.3,
+   "patlat": [
+    0,
+    0,
+    -300
+   ]
+  },
+  {
+   "id": "civata-6",
+   "no": 12,
+   "ad": "İmbus cıvata ISO 4762 M3×70",
+   "hacim_mm3": 535.3,
+   "patlat": [
+    0,
+    0,
+    -300
+   ]
+  }
+ ],
+ "oran": 5.0,
+ "kutle_kg": 2.74,
+ "uzunluk_mm": 188.0,
+ "girisim": []
+}

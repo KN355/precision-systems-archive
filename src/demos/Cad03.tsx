@@ -61,51 +61,51 @@ export default function Cad03() {
             <svg viewBox="40 20 320 260" className="w-full" role="img" aria-label="Rulman yatağı kesiti">
               <defs>
                 <pattern id="tarama3" width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <line x1={0} y1={0} x2={0} y2={6} stroke="#2A3546" strokeWidth={2} />
+                  <line x1={0} y1={0} x2={0} y2={6} stroke="#3A3A3A" strokeWidth={2} />
                 </pattern>
               </defs>
               {/* taban ve ayaklar */}
-              <rect x={70} y={225} width={260} height={25} fill="url(#tarama3)" stroke="#94A3B8" />
-              <rect x={ayakL} y={120} width={t} height={105} fill="url(#tarama3)" stroke="#94A3B8" />
-              <rect x={ayakR - t} y={120} width={t} height={105} fill="url(#tarama3)" stroke="#94A3B8" />
-              <rect x={ayakL + t} y={120} width={ayakR - ayakL - 2 * t} height={105} fill="#0B0F17" />
-              <circle cx={200} cy={120} r={85} fill="url(#tarama3)" stroke="#94A3B8" />
-              <circle cx={200} cy={120} r={rDelik} fill="#0B0F17" stroke={dokum ? '#94A3B8' : '#007CF0'} strokeWidth={dokum ? 1 : 1.6} />
-              <line x1={200} x2={200} y1={25} y2={215} stroke="#64748B" strokeDasharray="12 3 2 3" />
-              <line x1={105} x2={295} y1={120} y2={120} stroke="#64748B" strokeDasharray="12 3 2 3" />
+              <rect x={70} y={225} width={260} height={25} fill="url(#tarama3)" stroke="#9A9A9A" />
+              <rect x={ayakL} y={120} width={t} height={105} fill="url(#tarama3)" stroke="#9A9A9A" />
+              <rect x={ayakR - t} y={120} width={t} height={105} fill="url(#tarama3)" stroke="#9A9A9A" />
+              <rect x={ayakL + t} y={120} width={ayakR - ayakL - 2 * t} height={105} fill="#0A0A0A" />
+              <circle cx={200} cy={120} r={85} fill="url(#tarama3)" stroke="#9A9A9A" />
+              <circle cx={200} cy={120} r={rDelik} fill="#0A0A0A" stroke={dokum ? '#9A9A9A' : '#C6F135'} strokeWidth={dokum ? 1 : 1.6} />
+              <line x1={200} x2={200} y1={25} y2={215} stroke="#6B6B6B" strokeDasharray="12 3 2 3" />
+              <line x1={105} x2={295} y1={120} y2={120} stroke="#6B6B6B" strokeDasharray="12 3 2 3" />
 
               {dokum ? (
                 <g>
-                  <circle cx={200} cy={120} r={58.5} fill="none" stroke="#F59E0B" strokeWidth={3} strokeOpacity={0.55} />
-                  <rect x={70} y={250} width={260} height={3} fill="#F59E0B" fillOpacity={0.55} />
-                  <path d={`M${ayakL} 225 L${ayakL - 3.7} 120`} stroke="#F59E0B" strokeDasharray="3 3" />
-                  <path d={`M${ayakR} 225 L${ayakR + 3.7} 120`} stroke="#F59E0B" strokeDasharray="3 3" />
-                  <circle cx={ayakL + t + 5} cy={220} r={5} fill="none" stroke="#F59E0B" />
-                  <circle cx={ayakR - t - 5} cy={220} r={5} fill="none" stroke="#F59E0B" />
-                  <text x={200} y={124} textAnchor="middle" fill="#F59E0B" fontSize={10} fontFamily="JetBrains Mono">Ø114 ham · +3 talaş</text>
-                  <text x={200} y={268} textAnchor="middle" fill="#F59E0B" fontSize={10} fontFamily="JetBrains Mono">taban +3 · ayaklar 2° kalıp açısı · iç köşe R5</text>
+                  <circle cx={200} cy={120} r={58.5} fill="none" stroke="#D29922" strokeWidth={3} strokeOpacity={0.55} />
+                  <rect x={70} y={250} width={260} height={3} fill="#D29922" fillOpacity={0.55} />
+                  <path d={`M${ayakL} 225 L${ayakL - 3.7} 120`} stroke="#D29922" strokeDasharray="3 3" />
+                  <path d={`M${ayakR} 225 L${ayakR + 3.7} 120`} stroke="#D29922" strokeDasharray="3 3" />
+                  <circle cx={ayakL + t + 5} cy={220} r={5} fill="none" stroke="#D29922" />
+                  <circle cx={ayakR - t - 5} cy={220} r={5} fill="none" stroke="#D29922" />
+                  <text x={200} y={124} textAnchor="middle" fill="#D29922" fontSize={10} fontFamily="JetBrains Mono">Ø114 ham · +3 talaş</text>
+                  <text x={200} y={268} textAnchor="middle" fill="#D29922" fontSize={10} fontFamily="JetBrains Mono">taban +3 · ayaklar 2° kalıp açısı · iç köşe R5</text>
                 </g>
               ) : (
                 <g>
-                  <text x={200} y={110} textAnchor="middle" fill="#007CF0" fontSize={11} fontFamily="JetBrains Mono">Ø120 H7</text>
-                  <text x={200} y={136} textAnchor="middle" fill="#94A3B8" fontSize={9} fontFamily="JetBrains Mono">Ra 1,6 · ⌭ 0,01</text>
-                  <line x1={70} x2={330} y1={250} y2={250} stroke="#007CF0" strokeWidth={2} />
+                  <text x={200} y={110} textAnchor="middle" fill="#C6F135" fontSize={11} fontFamily="JetBrains Mono">Ø120 H7</text>
+                  <text x={200} y={136} textAnchor="middle" fill="#9A9A9A" fontSize={9} fontFamily="JetBrains Mono">Ra 1,6 · ⌭ 0,01</text>
+                  <line x1={70} x2={330} y1={250} y2={250} stroke="#C6F135" strokeWidth={2} />
                   {[90, 310].map((x) => (
                     <g key={x}>
-                      <rect x={x - 11} y={225} width={22} height={25} fill="#0B0F17" stroke="#007CF0" />
-                      <line x1={x} x2={x} y1={218} y2={257} stroke="#64748B" strokeDasharray="6 2 1 2" />
+                      <rect x={x - 11} y={225} width={22} height={25} fill="#0A0A0A" stroke="#C6F135" />
+                      <line x1={x} x2={x} y1={218} y2={257} stroke="#6B6B6B" strokeDasharray="6 2 1 2" />
                     </g>
                   ))}
-                  <text x={200} y={268} textAnchor="middle" fill="#94A3B8" fontSize={10} fontFamily="JetBrains Mono">2 × Ø22 · taban Ra 3,2 · ▱ 0,05</text>
+                  <text x={200} y={268} textAnchor="middle" fill="#9A9A9A" fontSize={10} fontFamily="JetBrains Mono">2 × Ø22 · taban Ra 3,2 · ▱ 0,05</text>
                 </g>
               )}
 
               {/* yük ve kol */}
-              <path d="M200 40 L200 58" stroke="#FF6347" strokeWidth={2} markerEnd="url(#ok3)" />
-              <defs><marker id="ok3" markerWidth={6} markerHeight={6} refX={5} refY={3} orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#FF6347" /></marker></defs>
-              <text x={208} y={46} fill="#FF6347" fontSize={10} fontFamily="JetBrains Mono">F 12 kN</text>
-              <line x1={ayakL + t / 2} x2={ayakL + t / 2} y1={225} y2={180} stroke="#94A3B8" strokeDasharray="2 2" />
-              <text x={ayakL - 4} y={200} textAnchor="end" fill="#94A3B8" fontSize={9} fontFamily="JetBrains Mono">t {t}</text>
+              <path d="M200 40 L200 58" stroke="#F85149" strokeWidth={2} markerEnd="url(#ok3)" />
+              <defs><marker id="ok3" markerWidth={6} markerHeight={6} refX={5} refY={3} orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#F85149" /></marker></defs>
+              <text x={208} y={46} fill="#F85149" fontSize={10} fontFamily="JetBrains Mono">F 12 kN</text>
+              <line x1={ayakL + t / 2} x2={ayakL + t / 2} y1={225} y2={180} stroke="#9A9A9A" strokeDasharray="2 2" />
+              <text x={ayakL - 4} y={200} textAnchor="end" fill="#9A9A9A" fontSize={9} fontFamily="JetBrains Mono">t {t}</text>
             </svg>
           </div>
         </Panel>

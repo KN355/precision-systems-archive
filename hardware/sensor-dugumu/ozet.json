@@ -1,0 +1,27 @@
+{
+ "kart_mm": [
+  100.0,
+  70.0
+ ],
+ "katman": 2,
+ "kalinlik_mm": 1.6,
+ "footprint": 62,
+ "smd": 55,
+ "tht": 2,
+ "ped": 269,
+ "ag": 37,
+ "iz": 443,
+ "iz_mm": 1247,
+ "via": 78,
+ "erc": {
+  "ihlal": 0,
+  "hata": 0,
+  "uyari": 0
+ },
+ "drc": {
+  "ihlal": 0,
+  "baglanmamis": 0
+ },
+ "bom_kalem": 37,
+ "bom_adet": 57
+}

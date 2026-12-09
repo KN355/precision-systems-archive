@@ -84,16 +84,16 @@ export default function Pcb03() {
           <div className="border-t border-line p-4">
             <div className="mono mb-2 text-[11px] uppercase tracking-[0.1em] text-dim">Yalıtım: yüksek gerilim → kontrol tarafı</div>
             <svg viewBox="0 0 400 110" className="w-full" role="img" aria-label="Yalıtım yarığı kesiti">
-              <rect x={10} y={40} width={170} height={22} fill="#1B2A1F" stroke="#2A3546" />
-              <rect x={220} y={40} width={170} height={22} fill="#1B2A1F" stroke="#2A3546" />
+              <rect x={10} y={40} width={170} height={22} fill="#1B2A1F" stroke="#3A3A3A" />
+              <rect x={220} y={40} width={170} height={22} fill="#1B2A1F" stroke="#3A3A3A" />
               <rect x={150} y={34} width={30} height={6} fill="#C08040" />
               <rect x={220} y={34} width={30} height={6} fill="#C08040" />
-              <text x={95} y={84} textAnchor="middle" fill="#94A3B8" fontSize={10} fontFamily="JetBrains Mono">560 V DC bara</text>
-              <text x={305} y={84} textAnchor="middle" fill="#94A3B8" fontSize={10} fontFamily="JetBrains Mono">kapı sürücü / ölçüm</text>
-              <path d="M180 37 L180 62 L220 62 L220 37" fill="none" stroke="#007CF0" strokeDasharray="3 3" />
-              <line x1={180} x2={220} y1={22} y2={22} stroke="#F59E0B" />
-              <text x={200} y={16} textAnchor="middle" fill="#F59E0B" fontSize={10} fontFamily="JetBrains Mono">{nf(slot, 1)} mm freze</text>
-              <text x={200} y={104} textAnchor="middle" fill="#007CF0" fontSize={10} fontFamily="JetBrains Mono">yüzey yolu yarığın etrafından dolaşır</text>
+              <text x={95} y={84} textAnchor="middle" fill="#9A9A9A" fontSize={10} fontFamily="JetBrains Mono">560 V DC bara</text>
+              <text x={305} y={84} textAnchor="middle" fill="#9A9A9A" fontSize={10} fontFamily="JetBrains Mono">kapı sürücü / ölçüm</text>
+              <path d="M180 37 L180 62 L220 62 L220 37" fill="none" stroke="#C6F135" strokeDasharray="3 3" />
+              <line x1={180} x2={220} y1={22} y2={22} stroke="#D29922" />
+              <text x={200} y={16} textAnchor="middle" fill="#D29922" fontSize={10} fontFamily="JetBrains Mono">{nf(slot, 1)} mm freze</text>
+              <text x={200} y={104} textAnchor="middle" fill="#C6F135" fontSize={10} fontFamily="JetBrains Mono">yüzey yolu yarığın etrafından dolaşır</text>
             </svg>
             <div className="mt-2 grid grid-cols-3 gap-2 text-center">
               <div className="rounded border border-line bg-base p-2"><div className="mono text-[10px] text-dim">Ped aralığı</div><div className="mono text-sm text-ink">{nf(pcbGap, 1)} mm</div></div>
