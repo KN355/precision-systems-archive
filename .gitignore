@@ -23,3 +23,21 @@ dist-ssr
 *.sln
 *.sw?
 raw/
+
+# uygulama derleme çıktıları ve ortamlar
+.venv-py/
+.venv/
+bin/
+obj/
+build/
+__pycache__/
+*.spec.bak
+
+# KiCad geçici dosyaları
+*-backups/
+fp-info-cache
+*.kicad_prl
+*.lck
+hardware/**/uretim/*.glb
+
+AGENTS.md
