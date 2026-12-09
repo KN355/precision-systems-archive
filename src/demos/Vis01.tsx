@@ -26,7 +26,7 @@ export function histogram(data: Uint8ClampedArray): Hist {
   return { bins, patlak, ezik, ort: top / n, p5: yuzde(0.05), p95: yuzde(0.95) }
 }
 
-const KAYNAK = { kil: '/media/vis-01-clay-sm.webp', son: '/media/vis-01-final-sm.webp' }
+const KAYNAK = { kil: 'media/vis-01-clay-sm.webp', son: 'media/vis-01-final-sm.webp' }
 
 function useHist(src: string) {
   const [h, setH] = useState<Hist | null>(null)
@@ -109,8 +109,8 @@ export default function Vis01() {
                 if (e.key === 'ArrowRight') setX((v) => Math.min(100, v + 2))
               }}
             >
-              <img src="/media/vis-01-final.webp" alt="Son render" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
-              <img src="/media/vis-01-clay.webp" alt="Kil ışık denemesi" className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }} draggable={false} />
+              <img src="media/vis-01-final.webp" alt="Son render" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+              <img src="media/vis-01-clay.webp" alt="Kil ışık denemesi" className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }} draggable={false} />
               <div className="absolute inset-y-0 w-px bg-white/80" style={{ left: `${x}%` }}>
                 <div className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-base/80 text-[11px] text-ink">⇔</div>
               </div>

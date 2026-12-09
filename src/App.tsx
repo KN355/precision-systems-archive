@@ -107,7 +107,7 @@ function Home({ hash }: { hash: string }) {
           </div>
           </div>
           <figure className="m-0 hidden lg:block">
-            <img src="/media/vis-04-plc.webp" alt="Röle ve klemens dizili endüstriyel kontrol kartı" className="aspect-[4/3] w-full rounded-lg border border-line object-cover" fetchPriority="high" />
+            <img src="media/vis-04-plc.webp" alt="Röle ve klemens dizili endüstriyel kontrol kartı" className="aspect-[4/3] w-full rounded-lg border border-line object-cover" fetchPriority="high" />
             <figcaption className="mt-1.5 text-[11px] text-dim">{AI_NOTE}.</figcaption>
           </figure>
         </div>

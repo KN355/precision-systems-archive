@@ -65,7 +65,7 @@ export default function Vis02() {
         <Panel title="Patlatılmış görünüm">
           <div className="p-4">
             <div className="relative overflow-hidden rounded-md border border-line">
-              <img src="/media/vis-02.webp" alt="İki kademeli redüktörün patlatılmış görünümü" className="block w-full" />
+              <img src="media/vis-02.webp" alt="İki kademeli redüktörün patlatılmış görünümü" className="block w-full" />
               {liste.flatMap((p) =>
                 p.noktalar.map(([x, y], i) => {
                   const aktif = sec === p.no

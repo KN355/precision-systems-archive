@@ -106,8 +106,8 @@ export default function Vis03() {
             </div>
 
             <div className="mt-5 grid grid-cols-[1.1fr_1fr] gap-5">
-              <img src="/media/vis-03-hero-sm.webp" alt="" className="aspect-[4/3] w-full rounded object-cover" />
-              <img src="/media/vis-03-macro-sm.webp" alt="" className="aspect-[4/3] w-full rounded object-cover" />
+              <img src="media/vis-03-hero-sm.webp" alt="" className="aspect-[4/3] w-full rounded object-cover" />
+              <img src="media/vis-03-macro-sm.webp" alt="" className="aspect-[4/3] w-full rounded object-cover" />
             </div>
 
             <table className="mono mt-6 w-full border-collapse text-[11px]">
