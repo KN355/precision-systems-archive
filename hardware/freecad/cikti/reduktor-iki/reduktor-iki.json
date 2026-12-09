@@ -1,0 +1,429 @@
+{
+ "ad": "reduktor-iki",
+ "baslik": "İki kademe düz dişli redüktör · i = 12,5",
+ "bom": [
+  {
+   "no": 1,
+   "ad": "Üst gövde",
+   "malzeme": "EN-GJL-250",
+   "adet": 1
+  },
+  {
+   "no": 2,
+   "ad": "Alt gövde",
+   "malzeme": "EN-GJL-250",
+   "adet": 1
+  },
+  {
+   "no": 3,
+   "ad": "Muayene kapağı ve conta",
+   "malzeme": "S235 / NBR",
+   "adet": 1
+  },
+  {
+   "no": 4,
+   "ad": "Giriş mili, pinyon z17",
+   "malzeme": "16MnCr5",
+   "adet": 1
+  },
+  {
+   "no": 5,
+   "ad": "1. kademe çarkı z68",
+   "malzeme": "16MnCr5",
+   "adet": 1
+  },
+  {
+   "no": 6,
+   "ad": "Ara mil, pinyon z16",
+   "malzeme": "16MnCr5",
+   "adet": 1
+  },
+  {
+   "no": 7,
+   "ad": "2. kademe çarkı z50",
+   "malzeme": "42CrMo4",
+   "adet": 1
+  },
+  {
+   "no": 8,
+   "ad": "Çıkış mili",
+   "malzeme": "42CrMo4",
+   "adet": 1
+  },
+  {
+   "no": 9,
+   "ad": "Rulman 6206",
+   "malzeme": "100Cr6",
+   "adet": 2
+  },
+  {
+   "no": 10,
+   "ad": "Rulman 6208 (ara mil)",
+   "malzeme": "100Cr6",
+   "adet": 2
+  },
+  {
+   "no": 11,
+   "ad": "Konik makaralı rulman 30208",
+   "malzeme": "100Cr6",
+   "adet": 2
+  },
+  {
+   "no": 12,
+   "ad": "Keçe ve yan kapak",
+   "malzeme": "FKM / S235",
+   "adet": 2
+  }
+ ],
+ "parcalar": [
+  {
+   "id": "ust-govde",
+   "no": 1,
+   "ad": "Üst gövde",
+   "hacim_mm3": 1255803.1,
+   "patlat": [
+    0,
+    240,
+    0
+   ]
+  },
+  {
+   "id": "alt-govde",
+   "no": 2,
+   "ad": "Alt gövde",
+   "hacim_mm3": 2167778.5,
+   "patlat": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "muayene-kapagi",
+   "no": 3,
+   "ad": "Muayene kapağı ve conta",
+   "hacim_mm3": 66193.5,
+   "patlat": [
+    0,
+    345,
+    0
+   ]
+  },
+  {
+   "id": "conta",
+   "no": 3,
+   "ad": "Muayene kapağı ve conta",
+   "hacim_mm3": 8000.0,
+   "patlat": [
+    0,
+    300,
+    0
+   ]
+  },
+  {
+   "id": "giris-mili",
+   "no": 4,
+   "ad": "Giriş mili, pinyon z17",
+   "hacim_mm3": 131909.9,
+   "patlat": [
+    0,
+    110,
+    -40
+   ]
+  },
+  {
+   "id": "cark-68",
+   "no": 5,
+   "ad": "1. kademe çarkı z68",
+   "hacim_mm3": 196451.9,
+   "patlat": [
+    0,
+    110,
+    -75
+   ]
+  },
+  {
+   "id": "ara-mil",
+   "no": 6,
+   "ad": "Ara mil, pinyon z16",
+   "hacim_mm3": 206513.8,
+   "patlat": [
+    0,
+    110,
+    25
+   ]
+  },
+  {
+   "id": "cark-50",
+   "no": 7,
+   "ad": "2. kademe çarkı z50",
+   "hacim_mm3": 343323.3,
+   "patlat": [
+    0,
+    110,
+    -30
+   ]
+  },
+  {
+   "id": "cikis-mili",
+   "no": 8,
+   "ad": "Çıkış mili",
+   "hacim_mm3": 353438.7,
+   "patlat": [
+    0,
+    110,
+    60
+   ]
+  },
+  {
+   "id": "rulman-in-a",
+   "no": 9,
+   "ad": "Rulman 6206",
+   "hacim_mm3": 31103.5,
+   "patlat": [
+    0,
+    110,
+    -100
+   ]
+  },
+  {
+   "id": "rulman-in-b",
+   "no": 9,
+   "ad": "Rulman 6206",
+   "hacim_mm3": 31103.5,
+   "patlat": [
+    0,
+    110,
+    20
+   ]
+  },
+  {
+   "id": "rulman-mid-a",
+   "no": 10,
+   "ad": "Rulman 6208 (ara mil)",
+   "hacim_mm3": 58561.8,
+   "patlat": [
+    0,
+    110,
+    -70
+   ]
+  },
+  {
+   "id": "rulman-mid-b",
+   "no": 10,
+   "ad": "Rulman 6208 (ara mil)",
+   "hacim_mm3": 58561.8,
+   "patlat": [
+    0,
+    110,
+    70
+   ]
+  },
+  {
+   "id": "rulman-out-a",
+   "no": 11,
+   "ad": "Konik makaralı rulman 30208",
+   "hacim_mm3": 69417.7,
+   "patlat": [
+    0,
+    110,
+    -10
+   ]
+  },
+  {
+   "id": "rulman-out-b",
+   "no": 11,
+   "ad": "Konik makaralı rulman 30208",
+   "hacim_mm3": 69417.7,
+   "patlat": [
+    0,
+    110,
+    130
+   ]
+  },
+  {
+   "id": "yan-kapak-in",
+   "no": 12,
+   "ad": "Keçe ve yan kapak",
+   "hacim_mm3": 42919.9,
+   "patlat": [
+    0,
+    110,
+    -160
+   ]
+  },
+  {
+   "id": "kece-in",
+   "no": 12,
+   "ad": "Keçe ve yan kapak",
+   "hacim_mm3": 7464.4,
+   "patlat": [
+    0,
+    110,
+    -136.0
+   ]
+  },
+  {
+   "id": "yan-kapak-out",
+   "no": 12,
+   "ad": "Keçe ve yan kapak",
+   "hacim_mm3": 61299.5,
+   "patlat": [
+    0,
+    110,
+    170
+   ]
+  },
+  {
+   "id": "kece-out",
+   "no": 12,
+   "ad": "Keçe ve yan kapak",
+   "hacim_mm3": 10631.1,
+   "patlat": [
+    0,
+    110,
+    144.5
+   ]
+  },
+  {
+   "id": "civata-1",
+   "no": 0,
+   "ad": "Altıgen cıvata M12×45",
+   "hacim_mm3": 7362.8,
+   "patlat": [
+    0,
+    285,
+    0
+   ]
+  },
+  {
+   "id": "civata-2",
+   "no": 0,
+   "ad": "Altıgen cıvata M12×45",
+   "hacim_mm3": 7362.8,
+   "patlat": [
+    0,
+    285,
+    0
+   ]
+  },
+  {
+   "id": "civata-3",
+   "no": 0,
+   "ad": "Altıgen cıvata M12×45",
+   "hacim_mm3": 7362.8,
+   "patlat": [
+    0,
+    285,
+    0
+   ]
+  },
+  {
+   "id": "civata-4",
+   "no": 0,
+   "ad": "Altıgen cıvata M12×45",
+   "hacim_mm3": 7362.8,
+   "patlat": [
+    0,
+    285,
+    0
+   ]
+  },
+  {
+   "id": "civata-5",
+   "no": 0,
+   "ad": "Altıgen cıvata M12×45",
+   "hacim_mm3": 7362.8,
+   "patlat": [
+    0,
+    285,
+    0
+   ]
+  },
+  {
+   "id": "civata-6",
+   "no": 0,
+   "ad": "Altıgen cıvata M12×45",
+   "hacim_mm3": 7362.8,
+   "patlat": [
+    0,
+    285,
+    0
+   ]
+  },
+  {
+   "id": "civata-7",
+   "no": 0,
+   "ad": "Altıgen cıvata M12×45",
+   "hacim_mm3": 7362.8,
+   "patlat": [
+    0,
+    285,
+    0
+   ]
+  },
+  {
+   "id": "civata-8",
+   "no": 0,
+   "ad": "Altıgen cıvata M12×45",
+   "hacim_mm3": 7362.8,
+   "patlat": [
+    0,
+    285,
+    0
+   ]
+  },
+  {
+   "id": "civata-9",
+   "no": 0,
+   "ad": "Altıgen cıvata M6×16",
+   "hacim_mm3": 803.2,
+   "patlat": [
+    0,
+    390,
+    0
+   ]
+  },
+  {
+   "id": "civata-10",
+   "no": 0,
+   "ad": "Altıgen cıvata M6×16",
+   "hacim_mm3": 803.2,
+   "patlat": [
+    0,
+    390,
+    0
+   ]
+  },
+  {
+   "id": "civata-11",
+   "no": 0,
+   "ad": "Altıgen cıvata M6×16",
+   "hacim_mm3": 803.2,
+   "patlat": [
+    0,
+    390,
+    0
+   ]
+  },
+  {
+   "id": "civata-12",
+   "no": 0,
+   "ad": "Altıgen cıvata M6×16",
+   "hacim_mm3": 803.2,
+   "patlat": [
+    0,
+    390,
+    0
+   ]
+  }
+ ],
+ "oran": 12.5,
+ "kutle_kg": 38.7,
+ "dis_olcu_mm": [
+  366,
+  222,
+  284
+ ],
+ "girisim": []
+}

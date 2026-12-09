@@ -1,0 +1,125 @@
+{
+ "ad": "muhafaza",
+ "baslik": "Sensör düğümü muhafazası",
+ "bom": [
+  {
+   "no": 1,
+   "ad": "Üst kapak",
+   "malzeme": "PC/ABS, V-0",
+   "adet": 1
+  },
+  {
+   "no": 2,
+   "ad": "Sensör düğümü kartı (KiCad)",
+   "malzeme": "FR-4 1,6 mm",
+   "adet": 1
+  },
+  {
+   "no": 3,
+   "ad": "Taban",
+   "malzeme": "PC/ABS, V-0",
+   "adet": 1
+  },
+  {
+   "no": 4,
+   "ad": "Vida ISO 4762 M3×20 (kart ve kapağı birlikte sıkar)",
+   "malzeme": "A2",
+   "adet": 4
+  }
+ ],
+ "parcalar": [
+  {
+   "id": "kapak",
+   "no": 1,
+   "ad": "Üst kapak",
+   "hacim_mm3": 32076.9,
+   "patlat": [
+    0,
+    0,
+    70
+   ]
+  },
+  {
+   "id": "kart",
+   "no": 2,
+   "ad": "Sensör düğümü kartı (KiCad)",
+   "hacim_mm3": 16006.6,
+   "patlat": [
+    0,
+    0,
+    32
+   ]
+  },
+  {
+   "id": "taban",
+   "no": 3,
+   "ad": "Taban",
+   "hacim_mm3": 32846.5,
+   "patlat": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "vida-1",
+   "no": 4,
+   "ad": "Vida ISO 4762 M3×20 (kart ve kapağı birlikte sıkar)",
+   "hacim_mm3": 181.9,
+   "patlat": [
+    0,
+    0,
+    -40
+   ]
+  },
+  {
+   "id": "vida-2",
+   "no": 4,
+   "ad": "Vida ISO 4762 M3×20 (kart ve kapağı birlikte sıkar)",
+   "hacim_mm3": 181.9,
+   "patlat": [
+    0,
+    0,
+    -40
+   ]
+  },
+  {
+   "id": "vida-3",
+   "no": 4,
+   "ad": "Vida ISO 4762 M3×20 (kart ve kapağı birlikte sıkar)",
+   "hacim_mm3": 181.9,
+   "patlat": [
+    0,
+    0,
+    -40
+   ]
+  },
+  {
+   "id": "vida-4",
+   "no": 4,
+   "ad": "Vida ISO 4762 M3×20 (kart ve kapağı birlikte sıkar)",
+   "hacim_mm3": 181.9,
+   "patlat": [
+    0,
+    0,
+    -40
+   ]
+  }
+ ],
+ "dis_olcu_mm": [
+  109.0,
+  79.0,
+  28.5
+ ],
+ "girisim": [],
+ "kart_glb_ofset_m": [
+  -0.15,
+  0.0,
+  -0.135
+ ],
+ "kart_patlat_m": [
+  0,
+  0.032,
+  0
+ ]
+}
