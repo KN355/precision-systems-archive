@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ModbusSahaPaneli.Core/ModbusSahaPaneli.Core.csproj" />
+    <Project Path="src/ModbusSahaPaneli/ModbusSahaPaneli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ModbusSahaPaneli.Tests/ModbusSahaPaneli.Tests.csproj" />
+  </Folder>
+</Solution>

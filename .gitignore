@@ -41,3 +41,4 @@ fp-info-cache
 hardware/**/uretim/*.glb
 
 AGENTS.md
+hardware/blender/cikti/
