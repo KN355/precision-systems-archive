@@ -19,16 +19,16 @@ from FreeCAD import Vector as V
 # ----------------------------------------------------------------------------- malzemeler (PBR)
 MAT = {
     'aluminyum': dict(color=(0.74, 0.75, 0.77), metallic=1.0, roughness=0.38),
-    'aluminyum_koyu': dict(color=(0.16, 0.165, 0.175), metallic=0.85, roughness=0.42),
+    'aluminyum_koyu': dict(color=(0.06, 0.062, 0.068), metallic=0.85, roughness=0.4),
     'celik': dict(color=(0.56, 0.57, 0.59), metallic=1.0, roughness=0.32),
     'celik_islenmis': dict(color=(0.66, 0.67, 0.69), metallic=1.0, roughness=0.22),
     'krom': dict(color=(0.85, 0.86, 0.88), metallic=1.0, roughness=0.12),
     'siyah_oksit': dict(color=(0.08, 0.08, 0.09), metallic=0.7, roughness=0.45),
     'kaucuk': dict(color=(0.04, 0.04, 0.045), metallic=0.0, roughness=0.85),
-    'dokum_boya': dict(color=(0.20, 0.215, 0.235), metallic=0.25, roughness=0.6),
+    'dokum_boya': dict(color=(0.055, 0.065, 0.075), metallic=0.35, roughness=0.55),
     'pirinc': dict(color=(0.78, 0.62, 0.32), metallic=1.0, roughness=0.3),
-    'plastik_koyu': dict(color=(0.085, 0.085, 0.09), metallic=0.0, roughness=0.55),
-    'plastik_acik': dict(color=(0.80, 0.80, 0.78), metallic=0.0, roughness=0.5),
+    'plastik_koyu': dict(color=(0.022, 0.022, 0.024), metallic=0.0, roughness=0.5),
+    'plastik_acik': dict(color=(0.42, 0.42, 0.41), metallic=0.0, roughness=0.45),
     'pcb': dict(color=(0.05, 0.05, 0.05), metallic=0.1, roughness=0.6),
 }
 

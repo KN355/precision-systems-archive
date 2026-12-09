@@ -1,0 +1,489 @@
+[
+  {
+    "yol": "favicon.svg",
+    "bayt": 326,
+    "sha256": "6dd7a0bd4ff8"
+  },
+  {
+    "yol": "varliklar.json",
+    "bayt": 12195,
+    "sha256": "bd3607038c44"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/alt-sm.webp",
+    "bayt": 15424,
+    "sha256": "a55cb36e6cb9"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/alt.webp",
+    "bayt": 57206,
+    "sha256": "19e8b52624c1"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/exe-olcum-sm.webp",
+    "bayt": 24448,
+    "sha256": "e142944bba83"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/exe-olcum.webp",
+    "bayt": 79508,
+    "sha256": "269150c76f75"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/kart-en-sm.webp",
+    "bayt": 18110,
+    "sha256": "a85c714f3249"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/kart-en.webp",
+    "bayt": 63784,
+    "sha256": "b17586952ca9"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/kart-sm.webp",
+    "bayt": 18330,
+    "sha256": "b01a8dccd4c7"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/kart.webp",
+    "bayt": 64314,
+    "sha256": "10df560c95f3"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/katman-sm.webp",
+    "bayt": 20224,
+    "sha256": "751a96c70741"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/katman.webp",
+    "bayt": 71084,
+    "sha256": "e5eb27351aa3"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/olcum-sm.webp",
+    "bayt": 24448,
+    "sha256": "e142944bba83"
+  },
+  {
+    "yol": "apps/gerber-goruntuleyici/olcum.webp",
+    "bayt": 79508,
+    "sha256": "269150c76f75"
+  },
+  {
+    "yol": "apps/modbus-saha-paneli/01-canli-izleme-sm.webp",
+    "bayt": 19624,
+    "sha256": "5fe759cd78a5"
+  },
+  {
+    "yol": "apps/modbus-saha-paneli/01-canli-izleme.webp",
+    "bayt": 68016,
+    "sha256": "deb0d4f1e99f"
+  },
+  {
+    "yol": "apps/modbus-saha-paneli/02-register-tablosu-sm.webp",
+    "bayt": 24408,
+    "sha256": "63ab35e558c2"
+  },
+  {
+    "yol": "apps/modbus-saha-paneli/02-register-tablosu.webp",
+    "bayt": 90026,
+    "sha256": "6634a4687e2b"
+  },
+  {
+    "yol": "apps/modbus-saha-paneli/03-alarm-kaydi-sm.webp",
+    "bayt": 14192,
+    "sha256": "1163bf717382"
+  },
+  {
+    "yol": "apps/modbus-saha-paneli/03-alarm-kaydi.webp",
+    "bayt": 52888,
+    "sha256": "ca734fcbf235"
+  },
+  {
+    "yol": "apps/modbus-saha-paneli/04-olcekleme-kayit-sm.webp",
+    "bayt": 18134,
+    "sha256": "733baae2ea14"
+  },
+  {
+    "yol": "apps/modbus-saha-paneli/04-olcekleme-kayit.webp",
+    "bayt": 68338,
+    "sha256": "ccdfaebcd4d5"
+  },
+  {
+    "yol": "apps/modbus-saha-paneli/05-live-dashboard-en-sm.webp",
+    "bayt": 19758,
+    "sha256": "760355d43832"
+  },
+  {
+    "yol": "apps/modbus-saha-paneli/05-live-dashboard-en.webp",
+    "bayt": 68660,
+    "sha256": "856db743ece1"
+  },
+  {
+    "yol": "apps/reduktor-hesap/01-disli-cizimi-sm.webp",
+    "bayt": 23946,
+    "sha256": "3f8bc6260bd3"
+  },
+  {
+    "yol": "apps/reduktor-hesap/01-disli-cizimi.webp",
+    "bayt": 89722,
+    "sha256": "89966589b1db"
+  },
+  {
+    "yol": "apps/reduktor-hesap/02-aday-dis-sayilari-sm.webp",
+    "bayt": 23158,
+    "sha256": "704bc278c4ba"
+  },
+  {
+    "yol": "apps/reduktor-hesap/02-aday-dis-sayilari.webp",
+    "bayt": 85434,
+    "sha256": "c54d36adf30d"
+  },
+  {
+    "yol": "apps/reduktor-hesap/03-sonuclar-sm.webp",
+    "bayt": 20272,
+    "sha256": "593412a11cbf"
+  },
+  {
+    "yol": "apps/reduktor-hesap/03-sonuclar.webp",
+    "bayt": 75352,
+    "sha256": "f39632219ff0"
+  },
+  {
+    "yol": "apps/reduktor-hesap/04-rapor-sm.webp",
+    "bayt": 16690,
+    "sha256": "23aa2866acd0"
+  },
+  {
+    "yol": "apps/reduktor-hesap/04-rapor.webp",
+    "bayt": 66492,
+    "sha256": "898c7db2adf7"
+  },
+  {
+    "yol": "apps/reduktor-hesap/05-sonuclar-en-sm.webp",
+    "bayt": 20012,
+    "sha256": "26e04558bea3"
+  },
+  {
+    "yol": "apps/reduktor-hesap/05-sonuclar-en.webp",
+    "bayt": 74372,
+    "sha256": "ced60a07f6c6"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/dagilim-sm.webp",
+    "bayt": 16426,
+    "sha256": "502ebfda3ef7"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/dagilim.webp",
+    "bayt": 66368,
+    "sha256": "6e016e1ac38d"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/exe-karsilastirma-sm.webp",
+    "bayt": 16678,
+    "sha256": "3ceb913bafec"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/exe-karsilastirma.webp",
+    "bayt": 67634,
+    "sha256": "cae1af743561"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/karsilastirma-sm.webp",
+    "bayt": 16596,
+    "sha256": "4112f05d0f7a"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/karsilastirma.webp",
+    "bayt": 67644,
+    "sha256": "0225cc6becd4"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/katki-sm.webp",
+    "bayt": 16308,
+    "sha256": "90e81c25b12d"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/katki.webp",
+    "bayt": 65316,
+    "sha256": "c382c41104eb"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/pcb-en-sm.webp",
+    "bayt": 16256,
+    "sha256": "d9607a2c018e"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/pcb-en.webp",
+    "bayt": 68168,
+    "sha256": "2359d0508c6c"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/rapor-sm.webp",
+    "bayt": 17096,
+    "sha256": "b061b185d935"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/rapor.webp",
+    "bayt": 52448,
+    "sha256": "1ea7b6a8d9be"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/zincir-sm.webp",
+    "bayt": 16280,
+    "sha256": "e8da77cd0f85"
+  },
+  {
+    "yol": "apps/tolerans-zinciri/zincir.webp",
+    "bayt": 66414,
+    "sha256": "e37da0adc1fd"
+  },
+  {
+    "yol": "cizim/muhafaza-sm.webp",
+    "bayt": 14480,
+    "sha256": "458407edff69"
+  },
+  {
+    "yol": "cizim/muhafaza.pdf",
+    "bayt": 150135,
+    "sha256": "e5e313fecd30"
+  },
+  {
+    "yol": "cizim/muhafaza.webp",
+    "bayt": 70930,
+    "sha256": "e68375a0c4e8"
+  },
+  {
+    "yol": "cizim/reduktor-iki-sm.webp",
+    "bayt": 20728,
+    "sha256": "ecfb36f7de70"
+  },
+  {
+    "yol": "cizim/reduktor-iki.pdf",
+    "bayt": 159086,
+    "sha256": "b4a9965f23e0"
+  },
+  {
+    "yol": "cizim/reduktor-iki.webp",
+    "bayt": 99376,
+    "sha256": "6837c4921c0e"
+  },
+  {
+    "yol": "cizim/reduktor-tek-sm.webp",
+    "bayt": 20248,
+    "sha256": "044f41c263e5"
+  },
+  {
+    "yol": "cizim/reduktor-tek.pdf",
+    "bayt": 157838,
+    "sha256": "85265243a51c"
+  },
+  {
+    "yol": "cizim/reduktor-tek.webp",
+    "bayt": 98526,
+    "sha256": "5828e19dacde"
+  },
+  {
+    "yol": "kicad/gerber.zip",
+    "bayt": 136764,
+    "sha256": "ac12b84e1ecd"
+  },
+  {
+    "yol": "kicad/malzeme-listesi.csv",
+    "bayt": 2079,
+    "sha256": "7df60561d558"
+  },
+  {
+    "yol": "kicad/pcb-alt-sm.webp",
+    "bayt": 16592,
+    "sha256": "454d3546c5e9"
+  },
+  {
+    "yol": "kicad/pcb-alt.webp",
+    "bayt": 53544,
+    "sha256": "3d94108b6ef6"
+  },
+  {
+    "yol": "kicad/pcb-iso-sm.webp",
+    "bayt": 29150,
+    "sha256": "d85fc7b7923c"
+  },
+  {
+    "yol": "kicad/pcb-iso.webp",
+    "bayt": 101826,
+    "sha256": "57aac8ef1245"
+  },
+  {
+    "yol": "kicad/pcb-sm.webp",
+    "bayt": 10852,
+    "sha256": "73b7658691b9"
+  },
+  {
+    "yol": "kicad/pcb-ust-sm.webp",
+    "bayt": 23854,
+    "sha256": "94e356e3614c"
+  },
+  {
+    "yol": "kicad/pcb-ust.webp",
+    "bayt": 78108,
+    "sha256": "e4ffa4b15cbf"
+  },
+  {
+    "yol": "kicad/pcb.pdf",
+    "bayt": 346729,
+    "sha256": "e5408b6311b8"
+  },
+  {
+    "yol": "kicad/pcb.svg",
+    "bayt": 421612,
+    "sha256": "97f2acbc3861"
+  },
+  {
+    "yol": "kicad/pcb.webp",
+    "bayt": 54586,
+    "sha256": "70f64530c336"
+  },
+  {
+    "yol": "kicad/sema-sm.webp",
+    "bayt": 29852,
+    "sha256": "14f49efef0b4"
+  },
+  {
+    "yol": "kicad/sema.pdf",
+    "bayt": 272714,
+    "sha256": "b5a9a7f8ba19"
+  },
+  {
+    "yol": "kicad/sema.svg",
+    "bayt": 2223374,
+    "sha256": "b80d5a60fe79"
+  },
+  {
+    "yol": "kicad/sema.webp",
+    "bayt": 207402,
+    "sha256": "586f37812cee"
+  },
+  {
+    "yol": "models/muhafaza.glb",
+    "bayt": 111176,
+    "sha256": "ed86e320c5ea",
+    "dugum": 7,
+    "ucgen": 20180,
+    "patlat_var": true
+  },
+  {
+    "yol": "models/reduktor-iki.glb",
+    "bayt": 495736,
+    "sha256": "dd7ccb323fcd",
+    "dugum": 32,
+    "ucgen": 91628,
+    "patlat_var": true
+  },
+  {
+    "yol": "models/reduktor-tek.glb",
+    "bayt": 449408,
+    "sha256": "8f2106577d83",
+    "dugum": 24,
+    "ucgen": 51474,
+    "patlat_var": true
+  },
+  {
+    "yol": "models/sensor-kart.glb",
+    "bayt": 1031436,
+    "sha256": "e3438c626eae",
+    "dugum": 4,
+    "ucgen": 196039,
+    "patlat_var": false
+  },
+  {
+    "yol": "render/muhafaza-patlatilmis-sm.webp",
+    "bayt": 13530,
+    "sha256": "d64748bca0ca"
+  },
+  {
+    "yol": "render/muhafaza-patlatilmis.webp",
+    "bayt": 40602,
+    "sha256": "acf24b36f9dc"
+  },
+  {
+    "yol": "render/muhafaza-urun-sm.webp",
+    "bayt": 6256,
+    "sha256": "5383d778795f"
+  },
+  {
+    "yol": "render/muhafaza-urun.webp",
+    "bayt": 19344,
+    "sha256": "31bc6ec30a06"
+  },
+  {
+    "yol": "render/reduktor-iki-kil-sm.webp",
+    "bayt": 6130,
+    "sha256": "c1179afb2b1b"
+  },
+  {
+    "yol": "render/reduktor-iki-kil.webp",
+    "bayt": 19412,
+    "sha256": "239b77a9d712"
+  },
+  {
+    "yol": "render/reduktor-iki-patlatilmis-sm.webp",
+    "bayt": 17288,
+    "sha256": "295b048ff021"
+  },
+  {
+    "yol": "render/reduktor-iki-patlatilmis.webp",
+    "bayt": 54140,
+    "sha256": "105091dbc59e"
+  },
+  {
+    "yol": "render/reduktor-iki-urun-sm.webp",
+    "bayt": 8694,
+    "sha256": "78217f611ea3"
+  },
+  {
+    "yol": "render/reduktor-iki-urun.webp",
+    "bayt": 27004,
+    "sha256": "5dc98325c7f4"
+  },
+  {
+    "yol": "render/reduktor-tek-patlatilmis-sm.webp",
+    "bayt": 12552,
+    "sha256": "8b68e79299b3"
+  },
+  {
+    "yol": "render/reduktor-tek-patlatilmis.webp",
+    "bayt": 39508,
+    "sha256": "d926be9e34dc"
+  },
+  {
+    "yol": "render/reduktor-tek-urun-sm.webp",
+    "bayt": 8268,
+    "sha256": "086c0f64c0f4"
+  },
+  {
+    "yol": "render/reduktor-tek-urun.webp",
+    "bayt": 25834,
+    "sha256": "858c629dd52c"
+  },
+  {
+    "yol": "step/muhafaza.step.zip",
+    "bayt": 1396335,
+    "sha256": "08cf9b93f789"
+  },
+  {
+    "yol": "step/reduktor-iki.step.zip",
+    "bayt": 1207288,
+    "sha256": "98ccbe7fab82"
+  },
+  {
+    "yol": "step/reduktor-tek.step.zip",
+    "bayt": 1333780,
+    "sha256": "5dfd12341740"
+  },
+  {
+    "yol": "step/sensor-kart.step.zip",
+    "bayt": 966859,
+    "sha256": "44d44c6080e8"
+  }
+]

@@ -69,25 +69,25 @@ function Sahne({ alfa, id, kucuk = false }: { alfa: number; id: string; kucuk?: 
       </defs>
       <g transform={`translate(${kucuk ? 0 : 0} 0) scale(1 -1)`}>
         {/* sürücü */}
-        <circle cx={0} cy={0} r={rl} fill="#1F2937" mask={`url(#kilit-${id})`} />
-        <line x1={0} y1={0} x2={pin[0]} y2={pin[1]} stroke="#94A3B8" strokeWidth={8} strokeLinecap="round" />
-        <circle cx={pin[0]} cy={pin[1]} r={5.5} fill={kavrama ? '#F59E0B' : '#94A3B8'} />
-        <circle cx={0} cy={0} r={4} fill="#0B0F17" stroke="#94A3B8" />
+        <circle cx={0} cy={0} r={rl} fill="#262626" mask={`url(#kilit-${id})`} />
+        <line x1={0} y1={0} x2={pin[0]} y2={pin[1]} stroke="#9A9A9A" strokeWidth={8} strokeLinecap="round" />
+        <circle cx={pin[0]} cy={pin[1]} r={5.5} fill={kavrama ? '#D29922' : '#9A9A9A'} />
+        <circle cx={0} cy={0} r={4} fill="#0A0A0A" stroke="#9A9A9A" />
         {/* tabla tekeri */}
         <g transform={`translate(${C} 0)`}>
-          <circle cx={0} cy={0} r={A} fill={kavrama ? '#007CF0' : '#14B8A6'} fillOpacity={0.35} mask={`url(#teker-${id})`} />
-          <circle cx={0} cy={0} r={4} fill="#0B0F17" stroke="#94A3B8" />
-          <circle cx={pol(A * 0.7, beta + Math.PI / 4)[0]} cy={pol(A * 0.7, beta + Math.PI / 4)[1]} r={4} fill="#F8FAFC" />
+          <circle cx={0} cy={0} r={A} fill={kavrama ? '#C6F135' : '#14B8A6'} fillOpacity={0.35} mask={`url(#teker-${id})`} />
+          <circle cx={0} cy={0} r={4} fill="#0A0A0A" stroke="#9A9A9A" />
+          <circle cx={pol(A * 0.7, beta + Math.PI / 4)[0]} cy={pol(A * 0.7, beta + Math.PI / 4)[1]} r={4} fill="#F5F5F5" />
         </g>
       </g>
       {/* pres: kranka bağlı, sağda dikey kızak */}
       {!kucuk && (
         <g transform="translate(250 -110)">
-          <rect x={-22} y={0} width={44} height={8} fill="#2A3546" />
-          <rect x={-4} y={8} width={8} height={40 + iner * 0.9} fill="#94A3B8" />
-          <rect x={-18} y={48 + iner * 0.9} width={36} height={14} fill={iner > 72 ? '#FF6347' : '#64748B'} />
-          <rect x={-30} y={140} width={60} height={6} fill="#2A3546" />
-          <text x={0} y={162} textAnchor="middle" fill="#94A3B8" fontSize={10} fontFamily="JetBrains Mono">x {nf(x, 1)}</text>
+          <rect x={-22} y={0} width={44} height={8} fill="#3A3A3A" />
+          <rect x={-4} y={8} width={8} height={40 + iner * 0.9} fill="#9A9A9A" />
+          <rect x={-18} y={48 + iner * 0.9} width={36} height={14} fill={iner > 72 ? '#F85149' : '#6B6B6B'} />
+          <rect x={-30} y={140} width={60} height={6} fill="#3A3A3A" />
+          <text x={0} y={162} textAnchor="middle" fill="#9A9A9A" fontSize={10} fontFamily="JetBrains Mono">x {nf(x, 1)}</text>
         </g>
       )}
     </svg>
@@ -109,12 +109,12 @@ function Zaman({ alfa }: { alfa: number }) {
   const cx = ((th0 + Math.PI) / (2 * Math.PI)) * W
   return (
     <svg viewBox={`0 0 ${W} ${H + 16}`} className="w-full" role="img" aria-label="Zaman diyagramı">
-      <rect x={W * 0.375} y={0} width={W * 0.25} height={H} fill="#007CF0" fillOpacity={0.08} />
-      <polyline points={ptsT.join(' ')} fill="none" stroke="#007CF0" strokeWidth={1.6} />
-      <polyline points={ptsP.join(' ')} fill="none" stroke="#F59E0B" strokeWidth={1.6} />
-      <line x1={cx} x2={cx} y1={0} y2={H} stroke="#F8FAFC" strokeWidth={1} />
+      <rect x={W * 0.375} y={0} width={W * 0.25} height={H} fill="#C6F135" fillOpacity={0.08} />
+      <polyline points={ptsT.join(' ')} fill="none" stroke="#C6F135" strokeWidth={1.6} />
+      <polyline points={ptsP.join(' ')} fill="none" stroke="#D29922" strokeWidth={1.6} />
+      <line x1={cx} x2={cx} y1={0} y2={H} stroke="#F5F5F5" strokeWidth={1} />
       {['−180°', '−45°', '+45°', '+180°'].map((l, i) => (
-        <text key={l} x={[0, W * 0.375, W * 0.625, W][i]} y={H + 12} textAnchor={i === 0 ? 'start' : i === 3 ? 'end' : 'middle'} fill="#64748B" fontSize={9} fontFamily="JetBrains Mono">{l}</text>
+        <text key={l} x={[0, W * 0.375, W * 0.625, W][i]} y={H + 12} textAnchor={i === 0 ? 'start' : i === 3 ? 'end' : 'middle'} fill="#6B6B6B" fontSize={9} fontFamily="JetBrains Mono">{l}</text>
       ))}
     </svg>
   )
@@ -156,7 +156,7 @@ export default function Vis04() {
   const indir = () => {
     const svg = ana.current?.querySelector('svg')
     if (!svg) return
-    const txt = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" style="background:#0B0F17"')
+    const txt = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" style="background:#0A0A0A"')
     const u = URL.createObjectURL(new Blob([txt], { type: 'image/svg+xml' }))
     const a = document.createElement('a')
     a.href = u
@@ -179,7 +179,7 @@ export default function Vis04() {
           title="Malta haçı ve pres"
           right={
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => setOyna((o) => !o)} className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-white" aria-label={oyna ? 'Durdur' : 'Oynat'}>
+              <button type="button" onClick={() => setOyna((o) => !o)} className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-on-accent" aria-label={oyna ? 'Durdur' : 'Oynat'}>
                 {oyna ? <Pause size={13} /> : <Play size={13} />}{oyna ? 'Durdur' : 'Oynat'}
               </button>
               <button type="button" onClick={indir} className="flex items-center gap-1.5 rounded-md border border-line bg-base px-2.5 py-1 text-xs text-ink hover:border-accent"><Download size={13} />SVG</button>
@@ -196,7 +196,7 @@ export default function Vis04() {
             <Zaman alfa={alfa} />
             <div className="mono flex gap-4 text-[11px] text-mute">
               <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 bg-accent" />tabla 0–90°</span>
-              <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4" style={{ background: '#F59E0B' }} />pres 0–80 mm</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4" style={{ background: '#D29922' }} />pres 0–80 mm</span>
             </div>
             <Slider label="Krank devri" unit="d/dk" value={rpm} min={5} max={120} step={5} onChange={setRpm} />
             <Slider label="Sürücü açısı θ" unit="°" value={Math.round(wrap(alfa) / D)} min={-180} max={179} onChange={(v) => { setOyna(false); setAlfa(v * D) }} />

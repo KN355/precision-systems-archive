@@ -1,0 +1,57 @@
+{
+ "gerber-goruntuleyici": {
+  "dosya": "GerberGoruntuleyici.exe",
+  "bayt": 35036825,
+  "mb": 35.0,
+  "sha256": "2b839102c65e29c5ac0e18f09fe9d82a669025db68eaf29a9e1d10a03e09dc6f",
+  "ekran": [
+   "alt",
+   "exe-olcum",
+   "kart",
+   "kart-en",
+   "katman",
+   "olcum"
+  ]
+ },
+ "tolerans-zinciri": {
+  "dosya": "ToleransZinciri.exe",
+  "bayt": 35285699,
+  "mb": 35.3,
+  "sha256": "5595f8c1d03b92317482efc7e0d1011845926ac106cc1f61f9b8403bf8ae1bda",
+  "ekran": [
+   "dagilim",
+   "exe-karsilastirma",
+   "karsilastirma",
+   "katki",
+   "pcb-en",
+   "rapor",
+   "zincir"
+  ]
+ },
+ "modbus-saha-paneli": {
+  "dosya": "ModbusSahaPaneli.exe",
+  "bayt": 61572370,
+  "mb": 61.6,
+  "sha256": "6c74ed0c0b135e5941ab54ec2ff1cfbeaa51036c63b723d87bd1f273b8ef8630",
+  "ekran": [
+   "01-canli-izleme",
+   "02-register-tablosu",
+   "03-alarm-kaydi",
+   "04-olcekleme-kayit",
+   "05-live-dashboard-en"
+  ]
+ },
+ "reduktor-hesap": {
+  "dosya": "ReduktorHesap.exe",
+  "bayt": 67271627,
+  "mb": 67.3,
+  "sha256": "48aad3e43218db6d25a0daee17ba832c07412c7c75b0e0a0dff42399e881c0a7",
+  "ekran": [
+   "01-disli-cizimi",
+   "02-aday-dis-sayilari",
+   "03-sonuclar",
+   "04-rapor",
+   "05-sonuclar-en"
+  ]
+ }
+}

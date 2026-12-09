@@ -20,7 +20,6 @@ export interface Metric {
 export interface Img {
   src: string
   alt: string
-  ai?: boolean // üretken modelle hazırlanmış konsept görsel
 }
 
 export type DemoKey =
@@ -225,7 +224,7 @@ export const CASES: CaseStudy[] = [
       ['Yüzey', 'Ra 0,8 µm (yuva), Ra 3,2 µm (genel)'],
       ['Basınç sınıfı', '210 bar'],
     ],
-    images: [{ src: 'media/cad-01.webp', alt: 'İşlenmiş alüminyum hidrolik valf bloğu', ai: true }],
+    images: [],
   },
   {
     id: 'CAD-02', cat: 'cad', demo: 'cad02', badge: 'Açınım hesabı',
@@ -255,7 +254,7 @@ export const CASES: CaseStudy[] = [
       ['Conta', '3 mm PU köpük, kanal içi'],
       ['Yüzey', 'Elektrostatik toz boya, RAL 7035'],
     ],
-    images: [{ src: 'media/cad-02.webp', alt: 'Açık kapaklı IP65 sac kontrol panosu', ai: true }],
+    images: [],
   },
   {
     id: 'CAD-03', cat: 'cad', demo: 'cad03',
@@ -285,7 +284,7 @@ export const CASES: CaseStudy[] = [
       ['İşleme payı', '3 mm'],
       ['Ağırlık (tahmini)', '≈ 14,6 kg'],
     ],
-    images: [{ src: 'media/cad-03.webp', alt: 'Dökme demir rulman yatak gövdesi', ai: true }],
+    images: [],
   },
   {
     id: 'CAD-04', cat: 'cad', demo: 'cad04',
@@ -315,7 +314,7 @@ export const CASES: CaseStudy[] = [
       ['Koruma', 'IP54'],
       ['Çıkış açısı', '1°'],
     ],
-    images: [{ src: 'media/cad-04.webp', alt: 'DIN ray üzerinde endüstriyel sensör kutusu', ai: true }],
+    images: [],
   },
 
   // ───────────── C · GÖRSELLEŞTİRME ─────────────
@@ -346,40 +345,36 @@ export const CASES: CaseStudy[] = [
       ['Renk', 'AgX, sRGB çıktı'],
       ['Çıktı', 'PNG 16 bit, WebP'],
     ],
-    images: [
-      { src: 'media/vis-01-final.webp', alt: 'Otomasyon makinesi, stüdyo ışıklı son görsel', ai: true },
-      { src: 'media/vis-01-clay.webp', alt: 'Otomasyon makinesi, ham gri model görünümü', ai: true },
-      { src: 'media/vis-06-clay.webp', alt: 'Otomasyon hücresi gövdesi, kil ışık denemesi', ai: true },
-    ],
+    images: [],
   },
   {
     id: 'VIS-02', cat: 'vis', demo: 'vis02', badge: 'Etkileşimli BOM',
-    title: 'Helisel Dişli Redüktör Patlatılmış Montaj',
+    title: 'İki Kademe Dişli Redüktör Patlatılmış Montaj',
     short: 'Eksenel patlatılmış redüktör görseli üzerinde parça işaretçileri ve tıklanınca açılan malzeme listesi.',
     tags: ['Patlatılmış görünüm', 'BOM', 'Helisel dişli', 'Servis kılavuzu'],
     problem: 'Servis ekipleri ve bayiler redüktörün iç yapısını 2B montaj resminden anlamakta zorlanıyor; yedek parça siparişlerinde yanlış kalem sık geliyor.',
     architecture: [
       'Montaj ekseni boyunca kademeli patlatma; her parça kendi montaj yönünde ötelenir.',
-      'Parça numaraları BOM ile birebir; işaretçiler görsel üzerinde yüzde koordinatla konumlanır.',
+      'Parça numaraları BOM ile birebir; 3B modelde seçilen parça listede, listede seçilen satır modelde vurgulanır.',
       'Tıklanan parça için malzeme, adet, standart (DIN/ISO) ve yedek parça önceliği gösterilir.',
     ],
-    toolchain: ['Blender', 'FreeCAD montaj', 'TypeScript (etkileşimli BOM)', 'SVG katman'],
-    deliverables: ['Patlatılmış görsel (4K)', 'Etkileşimli web BOM', 'Yedek parça listesi (CSV)', 'Servis kılavuzu sayfaları'],
+    toolchain: ['FreeCAD (Python betiği)', 'Blender Cycles', 'three.js / react-three-fiber', 'TypeScript'],
+    deliverables: ['Patlatılmış render', 'Etkileşimli 3B BOM', 'Yedek parça listesi (CSV)', 'A3 montaj resmi (PDF)', 'STEP montaj'],
     metrics: [
-      m('BOM kalemi', '10', 'Model ölçüsü'),
+      m('BOM kalemi', '12', 'Model ölçüsü'),
       m('Hedef: yanlış yedek parça siparişi', 'Azaltma', 'Tasarım hedefi'),
       m('Görsel–BOM eşleşmesi', 'Birebir', 'Demo hesabı'),
     ],
     specs: [
-      ['Tip', 'İki kademeli helisel redüktör'],
+      ['Tip', 'İki kademeli düz dişli redüktör'],
       ['Çevrim oranı', 'i = 12,5'],
-      ['Gövde', 'GG25 döküm'],
+      ['Gövde', 'EN-GJL-250 döküm, bölünmüş'],
       ['Dişli', '16MnCr5, sementasyon, taşlanmış'],
       ['Rulman', '6206 / 6208 / 30208'],
     ],
     images: [
-      { src: 'media/vis-02.webp', alt: 'Helisel dişli redüktörün patlatılmış montaj görseli', ai: true },
-      { src: 'media/vis-05-macro.webp', alt: 'Helisel dişli kavraması, makro görsel', ai: true },
+      { src: 'render/reduktor-iki-patlatilmis.webp', alt: 'İki kademe redüktör, FreeCAD modelinden patlatılmış render (Blender Cycles)' },
+      { src: 'render/reduktor-iki-urun.webp', alt: 'İki kademe redüktör, montajlı render' },
     ],
   },
   {
@@ -407,8 +402,8 @@ export const CASES: CaseStudy[] = [
       ['Görsel', '4K, WebP + TIFF'],
     ],
     images: [
-      { src: 'media/vis-03-hero.webp', alt: 'Planet servo redüktör stüdyo görseli', ai: true },
-      { src: 'media/vis-03-macro.webp', alt: 'İşlenmiş dişli yüzeyi makro görseli', ai: true },
+      { src: 'render/reduktor-tek-urun.webp', alt: 'Planet redüktör, FreeCAD modelinden stüdyo render (Blender Cycles)' },
+      { src: 'render/reduktor-tek-patlatilmis.webp', alt: 'Planet redüktör, patlatılmış render' },
     ],
   },
   {
@@ -468,7 +463,7 @@ export const CASES: CaseStudy[] = [
       ['Yüzey', 'ENIG, mat siyah lehim maskesi'],
       ['Koruma', 'TVS, ortak mod bobini, izolasyon 2,5 kV'],
     ],
-    images: [{ src: 'media/pcb-01.webp', alt: 'Siyah lehim maskeli 6 katmanlı PLC kontrol kartı', ai: true }],
+    images: [],
   },
   {
     id: 'PCB-02', cat: 'pcb', demo: 'pcb02',
@@ -496,7 +491,7 @@ export const CASES: CaseStudy[] = [
       ['Konnektör', 'DIN 41612, 64 pin'],
       ['Çıktı', 'Gerber X2, BOM, CPL'],
     ],
-    images: [{ src: 'media/pcb-02.webp', alt: 'Eski yeşil maskeli endüstriyel kontrol kartı', ai: true }],
+    images: [],
   },
   {
     id: 'PCB-03', cat: 'pcb', demo: 'pcb03',
@@ -526,7 +521,7 @@ export const CASES: CaseStudy[] = [
       ['Yalıtım yarığı', '2 mm freze'],
       ['Ölçüm', '3 × 1 mΩ şönt, Kelvin'],
     ],
-    images: [{ src: 'media/pcb-03.webp', alt: 'Üç fazlı motor sürücü güç kartı', ai: true }],
+    images: [],
   },
   {
     id: 'PCB-04', cat: 'pcb', demo: 'pcb04',
@@ -556,7 +551,7 @@ export const CASES: CaseStudy[] = [
       ['Kart', '90 × 62 mm, 4 katman'],
       ['Montaj', 'TS35 DIN ray kutusu'],
     ],
-    images: [{ src: 'media/pcb-04.webp', alt: 'DIN ray tipi sensör veri toplama kartı', ai: true }],
+    images: [],
   },
 ]
 

@@ -35,7 +35,7 @@ function Barcode({ text, h = 46 }: { text: string; h?: number }) {
   return (
     <svg viewBox={`0 0 ${total} ${h}`} className="h-[46px] w-full" preserveAspectRatio="none" aria-label={`Code128 ${text}`}>
       {bars.map((w, i) => {
-        const r = i % 2 === 0 ? <rect key={i} x={x} y={0} width={w} height={h} fill="#0B0F17" /> : null
+        const r = i % 2 === 0 ? <rect key={i} x={x} y={0} width={w} height={h} fill="#0A0A0A" /> : null
         x += w
         return r
       })}
@@ -146,27 +146,27 @@ export default function ScaleBridge() {
 
         <Panel title="Etiket önizleme · 100 × 60 mm · 203 dpi">
           <div className="p-4">
-            <div className="mx-auto aspect-[100/60] w-full max-w-[460px] rounded-sm bg-white p-[4%] text-[#0B0F17] shadow-lg">
+            <div className="mx-auto aspect-[100/60] w-full max-w-[460px] rounded-sm bg-white p-[4%] text-[#0A0A0A] shadow-lg">
               {shown && locked ? (
                 <div className="flex h-full flex-col">
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="text-[15px] font-semibold leading-tight">FLANŞ GÖVDE DN80 PN16</div>
-                      <div className="mono mt-0.5 text-[10px] text-[#475569]">LOT 24-118 · SERİ {locked.seri}</div>
+                      <div className="mono mt-0.5 text-[10px] text-[#6B6B6B]">LOT 24-118 · SERİ {locked.seri}</div>
                     </div>
-                    <div className={`flex items-center gap-1 rounded-sm border-2 px-2 py-0.5 text-[12px] font-bold ${ok ? 'border-[#0B0F17]' : 'border-[#FF6347] text-[#FF6347]'}`}>
+                    <div className={`flex items-center gap-1 rounded-sm border-2 px-2 py-0.5 text-[12px] font-bold ${ok ? 'border-[#0A0A0A]' : 'border-[#F85149] text-[#F85149]'}`}>
                       {ok ? <CheckCircle2 size={13} /> : <XCircle size={13} />}{ok ? 'UYGUN' : 'RED'}
                     </div>
                   </div>
                   <div className="mono tabular mt-1 text-[38px] font-semibold leading-none">{nf(locked.kg, 2)}<span className="ml-1 text-[18px]">kg</span></div>
-                  <div className="mono text-[10px] text-[#475569]">DARA {nf(dara, 2)} kg · BRÜT {nf(locked.kg + dara, 2)} kg</div>
+                  <div className="mono text-[10px] text-[#6B6B6B]">DARA {nf(dara, 2)} kg · BRÜT {nf(locked.kg + dara, 2)} kg</div>
                   <div className="mt-auto">
                     <Barcode text={locked.seri} />
                     <div className="mono text-center text-[10px] tracking-[0.2em]">{locked.seri}</div>
                   </div>
                 </div>
               ) : (
-                <div className="flex h-full items-center justify-center text-sm text-[#64748B]">Kararlı okuma bekleniyor…</div>
+                <div className="flex h-full items-center justify-center text-sm text-[#6B6B6B]">Kararlı okuma bekleniyor…</div>
               )}
             </div>
             <div className="mt-4">

@@ -44,7 +44,7 @@ export function acinim(BD: number, T: number) {
   return { L, W, H, w0, h0, dv, fl, ic }
 }
 
-const KAT_RENK = { KESIM: '#F8FAFC', BUKUM_YUKARI: '#007CF0', BUKUM_ASAGI: '#F59E0B', GRAVUR: '#22C55E' }
+const KAT_RENK = { KESIM: '#F5F5F5', BUKUM_YUKARI: '#C6F135', BUKUM_ASAGI: '#D29922', GRAVUR: '#3FB950' }
 const KAT_ACI = { KESIM: 7, BUKUM_YUKARI: 5, BUKUM_ASAGI: 2, GRAVUR: 3 }
 
 export function dxf(L: Cizgi[], yazi: { t: string; x: number; y: number; h: number }[]) {
@@ -114,15 +114,15 @@ export default function Cad02() {
           <div className="p-4">
             <svg viewBox={vb} className="w-full" role="img" aria-label="Sac tava açınımı">
               <g transform="scale(1,-1)">
-                <polygon points={a.L.filter((l) => l.kat === 'KESIM').map((l) => l.a.join(',')).join(' ')} fill="#111827" />
+                <polygon points={a.L.filter((l) => l.kat === 'KESIM').map((l) => l.a.join(',')).join(' ')} fill="#141414" />
                 {a.L.map((l, i) => (
                   <line key={i} x1={l.a[0]} y1={l.a[1]} x2={l.b[0]} y2={l.b[1]} stroke={KAT_RENK[l.kat]} strokeWidth={l.kat === 'KESIM' ? 2 : 1.6} strokeDasharray={l.kat === 'KESIM' ? undefined : '10 6'} vectorEffect="non-scaling-stroke" />
                 ))}
               </g>
-              <text x={0} y={8} textAnchor="middle" fill="#22C55E" fontSize={16} fontFamily="JetBrains Mono">{yazi[0].t}</text>
-              <text x={0} y={30} textAnchor="middle" fill="#22C55E" fontSize={12} fontFamily="JetBrains Mono">{yazi[1].t}</text>
-              <text x={0} y={-a.H / 2 - 12} textAnchor="middle" fill="#94A3B8" fontSize={18} fontFamily="JetBrains Mono">{nf(a.W, 2)}</text>
-              <text x={a.W / 2 + 14} y={0} fill="#94A3B8" fontSize={18} fontFamily="JetBrains Mono" transform={`rotate(90 ${a.W / 2 + 14} 0)`} textAnchor="middle">{nf(a.H, 2)}</text>
+              <text x={0} y={8} textAnchor="middle" fill="#3FB950" fontSize={16} fontFamily="JetBrains Mono">{yazi[0].t}</text>
+              <text x={0} y={30} textAnchor="middle" fill="#3FB950" fontSize={12} fontFamily="JetBrains Mono">{yazi[1].t}</text>
+              <text x={0} y={-a.H / 2 - 12} textAnchor="middle" fill="#9A9A9A" fontSize={18} fontFamily="JetBrains Mono">{nf(a.W, 2)}</text>
+              <text x={a.W / 2 + 14} y={0} fill="#9A9A9A" fontSize={18} fontFamily="JetBrains Mono" transform={`rotate(90 ${a.W / 2 + 14} 0)`} textAnchor="middle">{nf(a.H, 2)}</text>
             </svg>
             <div className="mono mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
               {(['KESIM', 'BUKUM_YUKARI', 'BUKUM_ASAGI', 'GRAVUR'] as const).map((k) => (

@@ -1,26 +1,28 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { Download } from 'lucide-react'
 import { Panel, Seg, Slider, Stat, nf } from '../lib/ui'
+import veri from '../data/donanim.json'
 
-// Patlatılmış görünüm üzerinde parça listesi. Her işaret parça listesindeki satıra bağlıdır;
-// satır seçilince işaret, işaret seçilince satır vurgulanır. İki kademeli redüktör:
+const Viewer = lazy(() => import('../three/Viewer'))
+
+// Patlatılmış 3B model üzerinde parça listesi. Modelde seçilen parça listede, listede seçilen satır modelde vurgulanır. İki kademeli redüktör:
 // i = (68/17) · (50/16) = 12,5. Çıkış devri n₂ = n₁ / i, çıkış torku T₂ = 9550 · P / n₂ · η (η = 0,96).
 
-export interface Parca { no: number; ad: string; malzeme: string; adet: number; yedek: boolean; gizli?: boolean; noktalar: [number, number][] }
+export interface Parca { no: number; ad: string; malzeme: string; adet: number; yedek: boolean; }
 
 export const BOM: Parca[] = [
-  { no: 1, ad: 'Üst gövde', malzeme: 'EN-GJL-250', adet: 1, yedek: false, noktalar: [[50, 30]] },
-  { no: 2, ad: 'Alt gövde', malzeme: 'EN-GJL-250', adet: 1, yedek: false, noktalar: [[50, 80]] },
-  { no: 3, ad: 'Muayene kapağı ve conta', malzeme: 'S235 / NBR', adet: 1, yedek: true, noktalar: [[50, 9]] },
-  { no: 4, ad: 'Giriş mili, pinyon z17', malzeme: '16MnCr5', adet: 1, yedek: false, noktalar: [[33, 64]] },
-  { no: 5, ad: '1. kademe çarkı z68', malzeme: '16MnCr5', adet: 1, yedek: false, noktalar: [[47, 53]] },
-  { no: 6, ad: 'Ara mil, pinyon z16', malzeme: '16MnCr5', adet: 1, yedek: false, noktalar: [[53, 46]] },
-  { no: 7, ad: '2. kademe çarkı z50', malzeme: '42CrMo4', adet: 1, yedek: false, noktalar: [[63, 48]] },
-  { no: 8, ad: 'Çıkış mili', malzeme: '42CrMo4', adet: 1, yedek: false, noktalar: [[69, 54]] },
-  { no: 9, ad: 'Rulman 6206', malzeme: '100Cr6', adet: 2, yedek: true, noktalar: [[27, 65], [36, 52]] },
-  { no: 10, ad: 'Rulman 6208 (ara mil)', malzeme: '100Cr6', adet: 2, yedek: true, gizli: true, noktalar: [] },
-  { no: 11, ad: 'Konik makaralı rulman 30208', malzeme: '100Cr6', adet: 2, yedek: true, noktalar: [[73, 55], [63, 62]] },
-  { no: 12, ad: 'Keçe ve yan kapak', malzeme: 'FKM / S235', adet: 2, yedek: true, noktalar: [[21, 69], [79, 57]] },
+  { no: 1, ad: 'Üst gövde', malzeme: 'EN-GJL-250', adet: 1, yedek: false },
+  { no: 2, ad: 'Alt gövde', malzeme: 'EN-GJL-250', adet: 1, yedek: false },
+  { no: 3, ad: 'Muayene kapağı ve conta', malzeme: 'S235 / NBR', adet: 1, yedek: true },
+  { no: 4, ad: 'Giriş mili, pinyon z17', malzeme: '16MnCr5', adet: 1, yedek: false },
+  { no: 5, ad: '1. kademe çarkı z68', malzeme: '16MnCr5', adet: 1, yedek: false },
+  { no: 6, ad: 'Ara mil, pinyon z16', malzeme: '16MnCr5', adet: 1, yedek: false },
+  { no: 7, ad: '2. kademe çarkı z50', malzeme: '42CrMo4', adet: 1, yedek: false },
+  { no: 8, ad: 'Çıkış mili', malzeme: '42CrMo4', adet: 1, yedek: false },
+  { no: 9, ad: 'Rulman 6206', malzeme: '100Cr6', adet: 2, yedek: true },
+  { no: 10, ad: 'Rulman 6208 (ara mil)', malzeme: '100Cr6', adet: 2, yedek: true },
+  { no: 11, ad: 'Konik makaralı rulman 30208', malzeme: '100Cr6', adet: 2, yedek: true },
+  { no: 12, ad: 'Keçe ve yan kapak', malzeme: 'FKM / S235', adet: 2, yedek: true },
 ]
 
 export const ORAN = (68 / 17) * (50 / 16)
@@ -62,30 +64,23 @@ export default function Vis02() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]">
-        <Panel title="Patlatılmış görünüm">
-          <div className="p-4">
-            <div className="relative overflow-hidden rounded-md border border-line">
-              <img src="media/vis-02.webp" alt="İki kademeli redüktörün patlatılmış görünümü" className="block w-full" />
-              {liste.flatMap((p) =>
-                p.noktalar.map(([x, y], i) => {
-                  const aktif = sec === p.no
-                  return (
-                    <button
-                      key={`${p.no}-${i}`}
-                      type="button"
-                      onClick={() => setSec(aktif ? null : p.no)}
-                      className={`mono absolute flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-[10px] font-semibold shadow transition-transform ${aktif ? 'scale-125 border-white bg-accent text-white' : 'border-accent bg-base/85 text-ink hover:scale-110'}`}
-                      style={{ left: `${x}%`, top: `${y}%` }}
-                      aria-label={`${p.no}. ${p.ad}`}
-                      aria-pressed={aktif}
-                    >
-                      {p.no}
-                    </button>
-                  )
-                }),
-              )}
-            </div>
-            <p className="mt-2 text-[11px] text-dim">Görsel yapay zekâ ile üretilmiş kavram görselidir; numaralar parça listesine bağlıdır.</p>
+        <Panel title="Patlatılmış görünüm · FreeCAD modeli">
+          <div className="p-3">
+            <Suspense fallback={<div className="h-[420px] animate-pulse rounded-xl bg-base" />}>
+              <Viewer
+                modeller={[{ url: './models/reduktor-iki.glb' }]}
+                bom={veri.reduktorIki.bom}
+                donus={[Math.PI / 2, 0, 0]}
+                kamera={[0.55, 0.42, 0.75]}
+                ilkPatlat={0.6}
+                kenar={1.6}
+                yukseklik="h-[420px] md:h-[480px]"
+                seciliNo={sec}
+                onSeciliNo={setSec}
+                liste={false}
+              />
+            </Suspense>
+            <p className="mt-2 text-[11px] text-dim">Modelde bir parçaya ya da listede bir satıra tıklayın; ikisi birbirine bağlıdır. Model hardware/freecad/reduktor_iki.py ile üretildi.</p>
           </div>
         </Panel>
 
@@ -110,13 +105,15 @@ export default function Vis02() {
                   <tr
                     key={p.no}
                     onClick={() => setSec(sec === p.no ? null : p.no)}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSec(sec === p.no ? null : p.no) } }}
+                    tabIndex={0}
+                    aria-selected={sec === p.no}
                     className={`cursor-pointer border-b border-line/60 transition-colors ${sec === p.no ? 'bg-accent/15' : 'hover:bg-base'}`}
                   >
                     <td className="mono tabular px-3 py-2 text-mute">{p.no}</td>
                     <td className="px-3 py-2 text-ink">
                       {p.ad}
                       {p.yedek && <span className="mono ml-2 rounded border border-ok/40 px-1 text-[9px] text-ok">YEDEK</span>}
-                      {p.gizli && <span className="mono ml-1 rounded border border-line px-1 text-[9px] text-dim">GÖRÜNMÜYOR</span>}
                     </td>
                     <td className="mono px-3 py-2 text-mute">{p.malzeme}</td>
                     <td className="mono tabular px-3 py-2 text-right text-ink">{p.adet}</td>
